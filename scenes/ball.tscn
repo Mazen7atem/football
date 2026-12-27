@@ -40,6 +40,8 @@ visible = false
 mesh = SubResource("SphereMesh_ball")
 
 [node name="Art" type="Node3D" parent="." node_paths=PackedStringArray("old_visuals")]
+editor_description = "Physics interpolation is off because KeeperArt moves this picture of the ball in every drawn frame while a goalkeeper swings his arm. The ball itself does not move with it."
+physics_interpolation_mode = 2
 script = ExtResource("switch")
 old_visuals = [NodePath("../Mesh")]
 

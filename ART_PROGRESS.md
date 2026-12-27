@@ -13,7 +13,7 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 | 5 | Stadium, floodlights, scoreboard | Finished |
 | 6 | Outfield player | Finished |
 | 7 | Goalkeeper | Finished |
-| 8 | Rig and animations | |
+| 8 | Rig and animations | Finished |
 | 9 | Crowd | |
 | 10 | Daytime lighting and sky | |
 | 11 | Night version (optional) | |
@@ -57,6 +57,12 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
   and one 1024 px texture. The heaviest outfield player has 2,772 triangles.
 - The team ring is dashed like in the reference and stays at the size of the old one.
 - The keepers use the player model with long sleeves, dark shorts and gloves: yellow for red and green for blue.
+- One rig has all animations. There are three more than asked for: charge (standing with a shot ready), ready
+  (the keeper on his line) and windup (before a throw).
+- The game sends the ball away in the frame of the click. So the kick starts just before the foot meets the
+  ball, and it takes two frames until it is seen. The wind-up of a throw is played in the last 0.3 seconds
+  of holding the ball. Only the picture of the ball follows the hand; its physics are the same.
+- The players of a team celebrate from the goal until the next kick-off.
 
 ## Checks for every asset
 
