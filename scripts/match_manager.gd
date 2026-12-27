@@ -97,4 +97,7 @@ func _celebrate_goal() -> void:
 	blue_team.reset()
 	ball.reset()
 	human_controller.reset()
+	# The physics engine reports a ball in the goal one frame late. Wait for the last report from
+	# before the reset, so that it does not count as a new goal.
+	await get_tree().physics_frame
 	is_playing = true
