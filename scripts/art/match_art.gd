@@ -4,6 +4,9 @@ extends Node
 
 @export var settings: ArtSettings = preload("res://resources/art_settings.tres")
 
+@export var red_kit: TeamKit
+@export var blue_kit: TeamKit
+
 @export_group("Scene nodes")
 @export var match_manager: MatchManager
 
@@ -16,9 +19,41 @@ func _ready() -> void:
 		return
 	for node: Node in get_tree().get_nodes_in_group(&"scoreboards"):
 		scoreboards.append(node as Scoreboard)
+	_dress_team(match_manager.red_team, red_kit)
+	_dress_team(match_manager.blue_team, blue_kit)
+	match_manager.goal_scored.connect(_on_goal_scored)
+	match_manager.kicked_off.connect(_on_kicked_off)
 
 
 func _process(_delta: float) -> void:
 	for scoreboard: Scoreboard in scoreboards:
 		scoreboard.show_score(match_manager.red_score, match_manager.blue_score)
 		scoreboard.show_clock(match_manager.ui.clock_label.text)
+
+
+func _dress_team(team: Team, kit: TeamKit) -> void:
+	for member: Node3D in _get_members(team):
+		var look: PlayerLook = kit.looks.get(String(member.name), PlayerLook.new())
+		_get_art(member).dress(kit, look, member is Goalkeeper)
+
+
+## The goalkeeper and the outfield players.
+func _get_members(team: Team) -> Array[Node3D]:
+	var members: Array[Node3D] = [team.goalkeeper]
+	members.append_array(team.players)
+	return members
+
+
+func _get_art(member: Node3D) -> CharacterArt:
+	return member.get_node(^"Art") as CharacterArt
+
+
+func _on_goal_scored(team: Team) -> void:
+	for member: Node3D in _get_members(team):
+		_get_art(member).celebrate()
+
+
+func _on_kicked_off() -> void:
+	for team: Team in [match_manager.red_team, match_manager.blue_team]:
+		for member: Node3D in _get_members(team):
+			_get_art(member).stop_celebrating()

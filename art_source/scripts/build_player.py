@@ -20,7 +20,7 @@ SIZE = 1024
 FONT = "/usr/share/fonts/Fira_Sans/FiraSans-ExtraBold.ttf"
 BLANK_UV = (0.995, 0.005)  # A place in the texture where nothing is drawn.
 
-# The numbers of the parts. The shader uses the same list.
+# The numbers of the parts. The shader uses the same list. NUMBER is the shirt without its sleeves.
 SKIN, SHIRT, SHORTS, SOCKS, BOOTS, SOLE, ARM, HAIR, TRIM, NUMBER, GLOVE, HEAD, BAND = range(13)
 PARTS = 16.0
 
@@ -29,8 +29,9 @@ HEAD_SIZE = Vector((0.315, 0.300, 0.310))
 FACE_ANGLE = math.pi * 0.62  # The texture of the face reaches this far around the head.
 
 # Height, half width and half depth of the shirt.
-TORSO = [(0.755, 0.200, 0.160), (0.80, 0.214, 0.172), (0.90, 0.226, 0.180), (1.02, 0.236, 0.184),
-         (1.14, 0.238, 0.182), (1.24, 0.218, 0.168), (1.31, 0.165, 0.135), (1.35, 0.100, 0.095)]
+TORSO_SEGMENTS = 18
+TORSO = [(0.755, 0.228, 0.188), (0.84, 0.226, 0.184), (0.96, 0.232, 0.184), (1.12, 0.238, 0.182),
+         (1.23, 0.220, 0.170), (1.31, 0.165, 0.135), (1.35, 0.100, 0.095)]
 
 
 # ---------------------------------------------------------------- texture
@@ -97,7 +98,7 @@ def draw_texture():
         area[..., :3] = np.where(color <= 0.0031308, color * 12.92, 1.055 * color ** (1 / 2.4) - 0.055)
         area[..., 3] = alpha
     scale, cell_w, cell_h = 4, 102, 180
-    font = ImageFont.truetype(FONT, 190 * scale)
+    font = ImageFont.truetype(FONT, 168 * scale)
     for digit in range(10):
         cell = Image.new("L", (cell_w * scale, cell_h * scale), 0)
         draw = ImageDraw.Draw(cell)
@@ -219,21 +220,13 @@ def on_head(azimuth, elevation, scale=1.0):
     return HEAD_CENTER + point
 
 
-def torso_size(z):
-    for low, high in zip(TORSO, TORSO[1:]):
-        if low[0] <= z <= high[0]:
-            t = (z - low[0]) / (high[0] - low[0])
-            return low[1] + (high[1] - low[1]) * t, low[2] + (high[2] - low[2]) * t
-    raise ValueError(z)
-
-
 def build_body(mat, armature):
     m = Mesher()
     x_axis, y_axis = Vector((1, 0, 0)), Vector((0, 1, 0))
     head = {"head": 1.0}
 
     # Head. The texture is centred on the nose and spread around the head.
-    segments, rings = 18, 12
+    segments, rings = 18, 10
     grid = []
     for r in range(1, rings):
         elevation = math.pi / 2.0 - math.pi * r / rings
@@ -252,74 +245,67 @@ def build_body(mat, armature):
     loops = [[m.vert(point, HEAD, head, face_uv(point)) for point in ring] for ring in grid]
     for i in range(segments):
         j = (i + 1) % segments
-        m.face((top, loops[0][j], loops[0][i]))
-        m.face((bottom, loops[-1][i], loops[-1][j]))
-        for a, b in zip(loops, loops[1:]):
-            m.face((a[i], a[j], b[j], b[i]))
+        faces = [m.face((top, loops[0][j], loops[0][i])), m.face((bottom, loops[-1][i], loops[-1][j]))]
+        faces += [m.face((a[i], a[j], b[j], b[i])) for a, b in zip(loops, loops[1:])]
+        for face in faces:
+            # The back of the head has no face, not even a tiny one where the texture comes together.
+            if face.calc_center_median().y > HEAD_CENTER.y + 0.06:
+                for loop in face.loops:
+                    loop[m.uv].uv = BLANK_UV
     for side in (-1, 1):
-        m.ellipsoid(HEAD_CENTER + Vector((side * 0.318, 0.01, -0.02)), (0.035, 0.05, 0.065), SKIN, head, 8, 5)
-    m.ellipsoid(HEAD_CENTER + Vector((0, -0.302, -0.055)), (0.030, 0.030, 0.027), SKIN, head, 8, 4)
+        m.ellipsoid(HEAD_CENTER + Vector((side * 0.318, 0.01, -0.02)), (0.035, 0.05, 0.065), SKIN, head, 6, 4)
+    m.ellipsoid(HEAD_CENTER + Vector((0, -0.302, -0.055)), (0.030, 0.030, 0.027), SKIN, head, 6, 4)
 
     # Neck, collar and shirt.
     m.loft([(Vector((0, 0.005, z)), x_axis * r, y_axis * r, w) for z, r, w in
-            ((1.31, 0.085, {"spine": 1.0}), (1.43, 0.080, head))], SKIN, 10, False, False)
+            ((1.31, 0.085, {"spine": 1.0}), (1.43, 0.080, head))], SKIN, 8, False, False)
     m.loft([(Vector((0, 0, z)), x_axis * r, y_axis * r * 0.95, {"spine": 1.0}) for z, r in
-            ((1.335, 0.098), (1.365, 0.112), (1.375, 0.100), (1.345, 0.082))], TRIM, 14, False, False)
-    waist = {0.755: 0.45, 0.80: 0.65, 0.90: 0.92}
+            ((1.330, 0.108), (1.368, 0.108), (1.365, 0.080))], TRIM, 12, False, False)
+    waist = {0.755: 0.35, 0.84: 0.75}
     torso_rings = []
     for z, rx, ry in TORSO:
         share = waist.get(z, 1.0)
         torso_rings.append((Vector((0, 0, z)), x_axis * rx, y_axis * ry,
                             {"spine": share, "hips": 1.0 - share}))
-    inside = (Vector((0, 0, 0.765)), x_axis * 0.17, y_axis * 0.13, {"spine": 0.45, "hips": 0.55})
-    m.loft([inside] + torso_rings, SHIRT, 18, False, True)
+    faces_before = set(m.bm.faces)
+    m.loft(torso_rings, NUMBER, TORSO_SEGMENTS, False, True)
+    torso_faces = [face for face in m.bm.faces if face not in faces_before]
 
-    # The numbers on the chest and the back lie just above the shirt.
-    for front, cx, cz, height in ((True, 0.085, 1.135, 0.095), (False, 0.0, 1.075, 0.27)):
-        columns, rows, width = 4, 3, height * 1.25
-        patch = []
-        for r in range(rows + 1):
-            line = []
-            for c in range(columns + 1):
-                across, up = c / columns - 0.5, r / rows - 0.5
-                x = cx + across * width
-                z = cz + up * height
-                rx, ry = torso_size(z)
-                depth = math.sqrt(max(1.0 - (x / rx) ** 2, 0.0)) * ry + 0.006
-                # Seen from the front the text runs toward +X, and from behind toward -X.
-                u = across + 0.5 if front else 0.5 - across
-                line.append(m.vert((x, -depth if front else depth, z), NUMBER, {"spine": 1.0}, (u, up + 0.5)))
-            patch.append(line)
-        for r in range(rows):
-            for c in range(columns):
-                m.face((patch[r][c], patch[r][c + 1], patch[r + 1][c + 1], patch[r + 1][c]))
+    # The number is part of the shirt itself. Its place in the texture is 0 to 1 inside the number and
+    # goes on outside of it. Seen from the front the text runs toward +X, and from behind toward -X.
+    for face in torso_faces:
+        front = face.calc_center_median().y < 0.0
+        x, z, height = (0.085, 1.13, 0.14) if front else (0.0, 1.05, 0.32)
+        for loop in face.loops:
+            across = (loop.vert.co.x - x) / (height * 1.25)
+            loop[m.uv].uv = (0.5 + (across if front else -across), 0.5 + (loop.vert.co.z - z) / height)
 
     # Shorts.
     hips = {"hips": 1.0}
     m.loft([(Vector((0, 0, z)), x_axis * rx, y_axis * ry, hips) for z, rx, ry in
-            ((0.82, 0.185, 0.150), (0.74, 0.214, 0.172), (0.65, 0.216, 0.170), (0.575, 0.170, 0.130),
-             (0.55, 0.08, 0.07))], SHORTS, 16, False, True)
+            ((0.80, 0.180, 0.145), (0.72, 0.212, 0.172), (0.62, 0.206, 0.160), (0.555, 0.110, 0.090))],
+           SHORTS, 14, False, True)
 
     for side, name in ((1, "L"), (-1, "R")):
         thigh, shin, foot = "upper_leg." + name, "lower_leg." + name, "foot." + name
         m.loft([(Vector((side * x, 0, z)), x_axis * r, y_axis * r * 1.05, {thigh: w, "hips": 1.0 - w})
-                for x, z, r, w in ((0.115, 0.735, 0.085, 0.6), (0.125, 0.68, 0.120, 0.8),
-                                   (0.140, 0.58, 0.136, 1.0), (0.152, 0.475, 0.150, 1.0),
-                                   (0.152, 0.480, 0.095, 1.0))], SHORTS, 12, False, False)
+                for x, z, r, w in ((0.120, 0.72, 0.095, 0.7), (0.136, 0.62, 0.132, 1.0),
+                                   (0.152, 0.475, 0.150, 1.0), (0.152, 0.480, 0.090, 1.0))],
+               SHORTS, 11, False, False)
 
         def knee(z):
             share = min(max((z - 0.34) / 0.16, 0.0), 1.0)
             return {thigh: share, shin: 1.0 - share}
 
-        leg = [(0.150, 0.56, 0.080, SKIN), (0.155, 0.48, 0.078, SKIN), (0.160, 0.43, 0.076, SKIN),
-               (0.162, 0.375, 0.074, SKIN), (0.162, 0.392, 0.074, SOCKS), (0.162, 0.390, 0.088, SOCKS),
-               (0.164, 0.33, 0.086, SOCKS), (0.166, 0.24, 0.083, SOCKS), (0.169, 0.10, 0.070, SOCKS)]
+        leg = [(0.152, 0.52, 0.079, SKIN), (0.160, 0.43, 0.076, SKIN), (0.162, 0.375, 0.074, SKIN),
+               (0.162, 0.388, 0.070, SOCKS), (0.162, 0.390, 0.088, SOCKS), (0.165, 0.29, 0.086, SOCKS),
+               (0.169, 0.10, 0.070, SOCKS)]
         m.loft([(Vector((side * x, 0, z)), x_axis * r, y_axis * r, knee(z), part)
-                for x, z, r, part in leg], SKIN, 10, False, False)
+                for x, z, r, part in leg], SKIN, 9, False, False)
         toe = Vector((side * 0.172, -0.055, 0.075))
-        m.ellipsoid(toe, (0.088, 0.160, 0.078), BOOTS, {foot: 1.0}, 12, 6, floor=0.022)
+        m.ellipsoid(toe, (0.088, 0.160, 0.078), BOOTS, {foot: 1.0}, 10, 5, floor=0.022)
         m.loft([(Vector((side * 0.172, -0.055, z)), x_axis * rx, y_axis * ry, {foot: 1.0})
-                for z, rx, ry in ((0.0, 0.074, 0.142), (0.030, 0.086, 0.158))], SOLE, 12, True, False)
+                for z, rx, ry in ((0.0, 0.074, 0.142), (0.030, 0.086, 0.158))], SOLE, 10, True, False)
 
         # Arms: a round sleeve, the arm and a ball for the hand.
         upper, lower, hand = "upper_arm." + name, "lower_arm." + name, "hand." + name
@@ -328,9 +314,8 @@ def build_body(mat, armature):
         across = direction.cross(y_axis).normalized()
         depth = across.cross(direction)
         m.loft([(shoulder + direction * s, across * r, depth * r, {upper: w, "spine": 1.0 - w})
-                for s, r, w in ((-0.105, 0.035, 0.6), (-0.075, 0.075, 0.7), (-0.025, 0.103, 0.9),
-                                (0.04, 0.110, 1.0), (0.12, 0.110, 1.0), (0.185, 0.118, 1.0),
-                                (0.178, 0.060, 1.0))], SHIRT, 12, True, False)
+                for s, r, w in ((-0.085, 0.062, 0.7), (-0.03, 0.101, 0.9), (0.05, 0.111, 1.0),
+                                (0.185, 0.118, 1.0), (0.178, 0.055, 1.0))], SHIRT, 14, True, False)
         length, forearm = (elbow - shoulder).length, (wrist - elbow).length
         down = (wrist - elbow).normalized()
 
@@ -353,8 +338,8 @@ def build_gloves(mat, armature):
         wrist, elbow = Vector(REST["hand." + name]), Vector(REST["lower_arm." + name])
         weights = {"hand." + name: 1.0}
         down = (wrist - elbow).normalized()
-        m.ellipsoid(wrist + down * 0.015, (0.085, 0.108, 0.118), GLOVE, weights, 12, 7)
-        m.ellipsoid(wrist + Vector((-side * 0.02, -0.095, 0.02)), (0.035, 0.045, 0.055), GLOVE, weights, 8, 5)
+        m.ellipsoid(wrist + down * 0.015, (0.085, 0.108, 0.118), GLOVE, weights, 10, 6)
+        m.ellipsoid(wrist + Vector((-side * 0.02, -0.095, 0.02)), (0.035, 0.045, 0.055), GLOVE, weights, 6, 4)
         across = down.cross(Vector((0, 1, 0))).normalized()
         depth = across.cross(down)
         m.loft([(wrist - down * s, across * r, depth * r, weights) for s, r in ((0.135, 0.074), (0.07, 0.078))],
@@ -400,12 +385,12 @@ def build_hair(mat, armature):
     styles.append(m.finish("HairShort", mat, armature))
 
     m = Mesher()
-    hair_cap(m, (40, 14, -20), 1.05, 14, 3)
+    hair_cap(m, (40, 14, -20), 1.085, 16, 3)
     for azimuth, elevation, size in [(0, 48, .105), (42, 44, .1), (-42, 44, .1), (82, 30, .095), (-82, 30, .095),
                                      (125, 18, .1), (-125, 18, .1), (165, 8, .1), (-165, 8, .1), (180, 42, .12),
                                      (130, 52, .115), (-130, 52, .115), (70, 64, .115), (-70, 64, .115),
                                      (0, 82, .13)]:
-        m.ellipsoid(on_head(math.radians(azimuth), math.radians(elevation), 1.06), (size,) * 3, HAIR, head, 7, 4)
+        m.ellipsoid(on_head(math.radians(azimuth), math.radians(elevation), 1.06), (size,) * 3, HAIR, head, 8, 4)
     styles.append(m.finish("HairCurly", mat, armature))
 
     m = Mesher()
@@ -514,6 +499,35 @@ def preview_material(image):
     return mat
 
 
+def number_material(image, digit):
+    """Shows one digit on the number patches, like the shader of the game does."""
+    name = "Number %d" % digit
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    pixels = np.empty(SIZE * SIZE * 4, dtype=np.float32)
+    image.pixels.foreach_get(pixels)
+    top = SIZE - (SIZE // 2 + 20)
+    cell = pixels.reshape(SIZE, SIZE, 4)[top - 180:top, digit * 102:(digit + 1) * 102]
+    picture = bpy.data.images.new(name, 102, 180, alpha=True)
+    picture.pixels.foreach_set(cell.astype(np.float32).ravel())
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    texture = nodes.new("ShaderNodeTexImage")
+    texture.image = picture
+    texture.extension = "CLIP"
+    attribute = nodes.new("ShaderNodeAttribute")
+    attribute.attribute_name = "Look"
+    mix = nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    links.new(texture.outputs["Alpha"], mix.inputs["Factor"])
+    links.new(attribute.outputs["Color"], mix.inputs[6])
+    mix.inputs[7].default_value = (0.92, 0.92, 0.94, 1.0)
+    links.new(mix.outputs[2], nodes["Principled BSDF"].inputs["Base Color"])
+    nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.65
+    return mat
+
+
 def dressed_copy(obj, mat, colors, digit, location, keep_rig):
     copy = obj.copy()
     copy.data = obj.data.copy()
@@ -528,12 +542,16 @@ def dressed_copy(obj, mat, colors, digit, location, keep_rig):
     for loop in mesh.loops:
         if parts[loop.vertex_index] == NUMBER:
             u, v = uv.data[loop.index].uv
-            x = min(max((u - 0.5) * 1.25 / 0.567 + 0.5, 0.0), 1.0)
-            uv.data[loop.index].uv = ((digit + x) * 102 / SIZE, 1.0 - (532 + (1.0 - v) * 180) / SIZE)
+            uv.data[loop.index].uv = ((u - 0.5) * 1.25 / 0.567 + 0.5, v)
+    mesh.materials.append(number_material(bpy.data.images["player"], digit))
+    for face in mesh.polygons:
+        if parts[face.vertices[0]] == NUMBER:
+            face.material_index = 1
     if not keep_rig:
         copy.modifiers.clear()
         copy.parent = None
     copy.location = location
+    copy.hide_render = False
     return copy
 
 
@@ -604,12 +622,13 @@ def show_players(objects, armature, image):
         (*corner, pose("idle-loop", 0.0, False, None)), (*side, pose("run-loop", 0.0, False, None)),
         (*side, pose("run-loop", 0.13, False, None)), (*side, pose("kick", 0.0, False, (0, -0.8, 0.25))),
         (*side, pose("kick", 0.10, False, (0, -0.8, 0.25))), (*side, pose("kick", 0.2, False, (0, -1.6, 0.4))),
-        (*side, pose("tackle", 0.2, False, (0, -0.95, 0.25))), (*corner, pose("celebrate-loop", 0.4, False, None)),
+        (*side, pose("tackle", 0.2, False, (0, -0.95, 0.25))),
+        ((-2.6, -4.6, 2.6), (0, -0.15, 1.3), 50, pose("celebrate-loop", 0.4, False, None)),
         (*corner, pose("ready-loop", 0.1, True, None)), (*side, pose("catch", 0.0833, True, (0, -0.9, 1.1))),
         (*corner, pose("hold-loop", 0.0, True, "bone")), (*side, pose("windup", 0.3, True, "bone")),
         (*side, pose("throw", 0.06, True, "bone")), (*side, pose("throw", 0.12, True, "bone")),
         (*side, pose("throw", 0.25, True, (0, -2.0, 1.4))), (*corner, pose("celebrate-loop", 0.0, False, None))]
-    preview("player_animations_blender", shots, size=(480, 420), columns=4, samples=16)
+    preview("animations_blender", shots, size=(480, 420), columns=4, samples=16)
 
 
 scene = reset()
@@ -621,8 +640,10 @@ armature = rig.build()
 objects = [build_body(mat, armature), build_gloves(mat, armature), *build_hair(mat, armature)]
 counts = {obj.name: triangles([obj]) for obj in objects}
 print("TRIANGLES player", counts)
-largest = counts["Body"] + max(counts[n] for n in counts if n.startswith("Hair")) + counts["Headband"]
-print("INFO_most triangles: outfield", largest, "keeper", largest + counts["Gloves"])
+largest = counts["Body"] + max(counts[name] for name in counts if name.startswith("Hair"))
+others = max(counts[name] for name in ("HairShort", "HairBun", "HairMohawk", "HairLong"))
+print("INFO_most triangles: outfield", largest, "with a headband", counts["Body"] + others + counts["Headband"],
+      "keeper", counts["Body"] + others + counts["Gloves"])
 bake_shade(objects)
 scene.world = None
 for name, clip in CLIPS.items():

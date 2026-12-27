@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/ai_controller.gd" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/name_label.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/tackle.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/art/player_art.tscn" id="art"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -32,6 +33,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("CapsuleShape3D_body")
 
 [node name="Model" parent="." instance=ExtResource("2")]
+visible = false
+
+[node name="Art" parent="." node_paths=PackedStringArray("old_visuals") instance=ExtResource("art")]
+old_visuals = [NodePath("../Model")]
 
 [node name="ControlMarker" type="MeshInstance3D" parent="."]
 editor_description = "The arrow above the player who is controlled with the keyboard."

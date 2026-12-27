@@ -206,7 +206,8 @@ def preview(name, views, size=(640, 480), columns=2, samples=24, floor=True, sky
             floor_color=(0.9, 0.96, 0.98), sun=2.2, floor_z=0.0):
     """Renders the scene from several cameras and puts the pictures next to each other.
 
-    Every view is (camera position, point to look at, focal length in millimetres).
+    Every view is (camera position, point to look at, focal length in millimetres). A fourth value
+    can be a function that prepares the scene for that picture.
     The camera, light and floor are removed again, so they are not in the saved .blend file.
     """
     scene = bpy.context.scene
@@ -237,7 +238,9 @@ def preview(name, views, size=(640, 480), columns=2, samples=24, floor=True, sky
     scene.camera = camera
     extras.append(camera)
     pictures = []
-    for index, (position, target, lens) in enumerate(views):
+    for index, (position, target, lens, *prepare) in enumerate(views):
+        if prepare:
+            prepare[0]()
         camera.location = position
         camera.rotation_euler = (Vector(target) - Vector(position)).to_track_quat("-Z", "Y").to_euler()
         camera_data.lens = lens

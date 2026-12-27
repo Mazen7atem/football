@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/player.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/player.png" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/atlas = ExtResource("2")
+shader_parameter/boots_color = Color(0.09, 0.09, 0.11, 1)
+shader_parameter/white_color = Color(0.96, 0.96, 0.97, 1)
+shader_parameter/shade_strength = 0.6

@@ -11,7 +11,7 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 | 3 | Pitch: striped grass and lines | Finished |
 | 4 | Advertising boards and corner flags | Finished |
 | 5 | Stadium, floodlights, scoreboard | Finished |
-| 6 | Outfield player | In progress |
+| 6 | Outfield player | Finished |
 | 7 | Goalkeeper | |
 | 8 | Rig and animations | |
 | 9 | Crowd | |
@@ -49,6 +49,13 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 - The stadium has 42,652 triangles, with every one of the 2,016 seats counted. The crowd comes on top.
 - The seats are drawn with a MultiMesh for each stand. Blender writes their places to
   resources/stadium_seats.tres, and the crowd uses the same file.
+- The colours of the kits are in resources/kit_red.tres and kit_blue.tres, together with the hair, skin and
+  number of every player. They replace the team colour of the old shapes, which is still used when
+  the new art is off.
+- The numbers avoid the famous numbers of the real people whose names the game uses.
+- One model has all players. A shader gives each part its colour, so the whole team shares one material
+  and one 1024 px texture. The heaviest outfield player has 2,772 triangles.
+- The team ring is dashed like in the reference and stays at the size of the old one.
 
 ## Checks for every asset
 

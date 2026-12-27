@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/team.tscn" id="team"]
 [ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="ui"]
 [ext_resource type="Script" path="res://scripts/art/match_art.gd" id="match_art"]
+[ext_resource type="Resource" path="res://resources/kit_red.tres" id="kit_red"]
+[ext_resource type="Resource" path="res://resources/kit_blue.tres" id="kit_blue"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -99,4 +101,6 @@ ui = NodePath("../UI")
 
 [node name="MatchArt" type="Node" parent="." node_paths=PackedStringArray("match_manager")]
 script = ExtResource("match_art")
+red_kit = ExtResource("kit_red")
+blue_kit = ExtResource("kit_blue")
 match_manager = NodePath("../MatchManager")
