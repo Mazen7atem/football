@@ -9,8 +9,8 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 | 1 | Ball | Finished |
 | 2 | Goals and nets | Finished |
 | 3 | Pitch: striped grass and lines | Finished |
-| 4 | Advertising boards and corner flags | In progress |
-| 5 | Stadium, floodlights, scoreboard | |
+| 4 | Advertising boards and corner flags | Finished |
+| 5 | Stadium, floodlights, scoreboard | In progress |
 | 6 | Outfield player | |
 | 7 | Goalkeeper | |
 | 8 | Rig and animations | |
@@ -42,6 +42,10 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 - The pitch texture is baked for 84 x 50 m. If the size in the Inspector is changed, the game shows the
   old simple pitch with a warning, because its lines always fit.
 - The goal areas, spots and arcs are new. They are only drawn and have no effect on the rules.
+- The boards stand exactly at the invisible walls, so the ball now bounces off something you can see.
+  At the ends that is right behind the goal line, closer than in the reference.
+- The camera always looks at least 27 degrees down. A scoreboard above the far stand would never be on
+  the screen, so there is one low in each end stand, turned toward the camera.
 
 ## Checks for every asset
 
@@ -52,3 +56,4 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 
 - Godot does not notice a change to an `.import` file that is saved in the same second as its own.
   Give the file a newer time stamp if a material link is ignored.
+- One off-screen test run hung while Godot was closing (not while playing). Check at the end that the game closes normally.

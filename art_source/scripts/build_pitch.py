@@ -50,7 +50,7 @@ def draw_grass():
     y = (np.arange(SIZE) + 0.5) / SIZE * total_y - total_y / 2.0
     stripe_width = LENGTH / STRIPES
     # 0 in the middle of a dark stripe and 1 in the middle of a light one, with short soft edges.
-    wave = np.sin((x / stripe_width) * math.pi)
+    wave = np.sin(np.clip(x, -LENGTH / 2 + 0.2, LENGTH / 2 - 0.2) / stripe_width * math.pi)
     light = np.clip(wave / math.sin(math.pi * 0.06 / stripe_width) * 0.5 + 0.5, 0.0, 1.0)
     grass = np.array(DARK) + light[None, :, None] * (np.array(LIGHT) - np.array(DARK))
     # Outside the lines the grass is one even, darker colour.

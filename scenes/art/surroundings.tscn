@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/boards.glb" id="boards"]
+[ext_resource type="PackedScene" path="res://assets/models/corner_flag.glb" id="flag"]
+
+[node name="Surroundings" type="Node3D"]
+editor_description = "Everything around the pitch that is only something to look at. Nothing here has a collision shape."
+
+[node name="Boards" parent="." instance=ExtResource("boards")]
+
+[node name="FlagRedFar" parent="." instance=ExtResource("flag")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -42.05, 0, -25.05)
+
+[node name="FlagRedNear" parent="." instance=ExtResource("flag")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -42.05, 0, 25.05)
+
+[node name="FlagBlueFar" parent="." instance=ExtResource("flag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.05, 0, -25.05)
+
+[node name="Cloth" parent="FlagBlueFar" index="1"]
+instance_shader_parameters/cloth_color = Color(0.2, 0.42, 0.95, 1)
+
+[node name="FlagBlueNear" parent="." instance=ExtResource("flag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.05, 0, 25.05)
+
+[node name="Cloth" parent="FlagBlueNear" index="1"]
+instance_shader_parameters/cloth_color = Color(0.2, 0.42, 0.95, 1)
+
+[editable path="FlagBlueFar"]
+[editable path="FlagBlueNear"]

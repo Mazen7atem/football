@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/goal.tscn" id="goal"]
 [ext_resource type="Script" path="res://scripts/art/pitch_art.gd" id="art"]
 [ext_resource type="PackedScene" path="res://assets/models/pitch.glb" id="model"]
+[ext_resource type="PackedScene" path="res://scenes/art/surroundings.tscn" id="surroundings"]
 
 [sub_resource type="BoxShape3D" id="Shape_ground"]
 
@@ -147,3 +148,5 @@ pitch = NodePath("..")
 old_visuals = [NodePath("../Ground/Mesh"), NodePath("../Lines")]
 
 [node name="Model" parent="Art" instance=ExtResource("model")]
+
+[node name="Surroundings" parent="Art" instance=ExtResource("surroundings")]
