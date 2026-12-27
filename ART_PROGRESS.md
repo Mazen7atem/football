@@ -7,8 +7,8 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 | # | Asset | Status |
 | --- | --- | --- |
 | 1 | Ball | Finished |
-| 2 | Goals and nets | Next |
-| 3 | Pitch: striped grass and lines | |
+| 2 | Goals and nets | Finished |
+| 3 | Pitch: striped grass and lines | In progress |
 | 4 | Advertising boards and corner flags | |
 | 5 | Stadium, floodlights, scoreboard | |
 | 6 | Outfield player | |
@@ -37,6 +37,8 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 - The ball keeps its exact size (radius 0.25 m) and glows a little, so it stays easy to see.
 - The kits, hair and faces are invented. They do not try to look like the real people whose names
   the game uses.
+- The net is 2 m deep with a nearly straight back, not sloped like in the reference, because the ball
+  stops at the straight collision wall. A sloped net would let high balls fly through it.
 
 ## Checks for every asset
 

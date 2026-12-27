@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/goal.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/art/art_switch.gd" id="switch"]
+[ext_resource type="PackedScene" path="res://assets/models/goal.glb" id="model"]
 
 [sub_resource type="StandardMaterial3D" id="Material_frame"]
 albedo_color = Color(1, 1, 1, 1)
@@ -68,6 +70,7 @@ collision_mask = 0
 
 [node name="PostFarMesh" type="MeshInstance3D" parent="Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, -3.08)
+visible = false
 mesh = SubResource("Mesh_post")
 
 [node name="PostFar" type="CollisionShape3D" parent="Frame"]
@@ -76,6 +79,7 @@ shape = SubResource("Shape_post")
 
 [node name="PostNearMesh" type="MeshInstance3D" parent="Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 3.08)
+visible = false
 mesh = SubResource("Mesh_post")
 
 [node name="PostNear" type="CollisionShape3D" parent="Frame"]
@@ -84,6 +88,7 @@ shape = SubResource("Shape_post")
 
 [node name="CrossbarMesh" type="MeshInstance3D" parent="Frame"]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 2.58, 0)
+visible = false
 mesh = SubResource("Mesh_crossbar")
 
 [node name="Crossbar" type="CollisionShape3D" parent="Frame"]
@@ -96,6 +101,7 @@ physics_material_override = SubResource("PhysicsMaterial_net")
 
 [node name="BackMesh" type="MeshInstance3D" parent="Net"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 1.25, 0)
+visible = false
 cast_shadow = 0
 mesh = SubResource("Mesh_net_back")
 
@@ -105,6 +111,7 @@ shape = SubResource("Shape_net_back")
 
 [node name="SideFarMesh" type="MeshInstance3D" parent="Net"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.25, -3)
+visible = false
 cast_shadow = 0
 mesh = SubResource("Mesh_net_side")
 
@@ -114,6 +121,7 @@ shape = SubResource("Shape_net_side")
 
 [node name="SideNearMesh" type="MeshInstance3D" parent="Net"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.25, 3)
+visible = false
 cast_shadow = 0
 mesh = SubResource("Mesh_net_side")
 
@@ -123,6 +131,7 @@ shape = SubResource("Shape_net_side")
 
 [node name="RoofMesh" type="MeshInstance3D" parent="Net"]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 1, 2.5, 0)
+visible = false
 cast_shadow = 0
 mesh = SubResource("Mesh_net_roof")
 
@@ -139,4 +148,15 @@ collision_mask = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.25, 0)
 shape = SubResource("Shape_goal_area")
 
+[node name="Art" type="Node3D" parent="." node_paths=PackedStringArray("old_visuals")]
+script = ExtResource("switch")
+old_visuals = [NodePath("../Frame/PostFarMesh"), NodePath("../Frame/PostNearMesh"), NodePath("../Frame/CrossbarMesh"), NodePath("../Net/BackMesh"), NodePath("../Net/SideFarMesh"), NodePath("../Net/SideNearMesh"), NodePath("../Net/RoofMesh")]
+
+[node name="Model" parent="Art" instance=ExtResource("model")]
+
+[node name="Net" parent="Art/Model" index="1"]
+cast_shadow = 0
+
 [connection signal="body_entered" from="GoalArea" to="." method="_on_goal_area_body_entered"]
+
+[editable path="Art/Model"]
