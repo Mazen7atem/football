@@ -5,3 +5,5 @@ extends Resource
 
 ## Off brings back the old look: simple shapes, a plain green pitch and no stadium.
 @export var use_new_art: bool = true
+## On plays every match in the evening under the floodlights. It needs the new art.
+@export var night: bool = false

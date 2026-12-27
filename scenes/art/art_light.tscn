@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/art/art_light.gd" id="light"]
+[ext_resource type="Environment" path="res://resources/day_environment.tres" id="day"]
+[ext_resource type="Environment" path="res://resources/night_environment.tres" id="night"]
+
+[node name="ArtLight" type="Node3D"]
+script = ExtResource("light")
+day_environment = ExtResource("day")
+night_environment = ExtResource("night")
+
+[node name="Day" type="Node3D" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="Day"]
+editor_description = "The shadows fall to the right and away from the camera."
+transform = Transform3D(0.658505, 0.573301, -0.487542, -0, 0.64783, 0.761785, 0.752577, -0.501639, 0.426599, 0, 20, 0)
+light_color = Color(1, 0.96, 0.87, 1)
+light_energy = 1.22
+light_angular_distance = 1.0
+shadow_enabled = true
+shadow_opacity = 0.9
+shadow_blur = 1.2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 120.0
+
+[node name="Night" type="Node3D" parent="."]
+visible = false
+editor_description = "One light at every floodlight. Together they light the pitch evenly, and every player has a soft shadow from each side."
+
+[node name="FarLeft" type="SpotLight3D" parent="Night"]
+transform = Transform3D(-0.510735, 0.253115, -0.821634, 0, 0.955679, 0.294409, 0.859738, 0.150365, -0.488099, -50.5, 19, -31.5)
+light_color = Color(1, 0.985, 0.94, 1)
+light_energy = 0.92
+light_size = 0.6
+shadow_enabled = true
+shadow_opacity = 0.7
+shadow_blur = 1.5
+spot_range = 140.0
+spot_attenuation = 0.0
+spot_angle = 58.0
+spot_angle_attenuation = 0.6
+
+[node name="FarRight" type="SpotLight3D" parent="Night"]
+transform = Transform3D(-0.510735, -0.253115, 0.821634, 0, 0.955679, 0.294409, -0.859738, 0.150365, -0.488099, 50.5, 19, -31.5)
+light_color = Color(1, 0.985, 0.94, 1)
+light_energy = 0.92
+light_size = 0.6
+shadow_enabled = true
+shadow_opacity = 0.7
+shadow_blur = 1.5
+spot_range = 140.0
+spot_attenuation = 0.0
+spot_angle = 58.0
+spot_angle_attenuation = 0.6
+
+[node name="NearLeft" type="SpotLight3D" parent="Night"]
+transform = Transform3D(0.510735, 0.253115, -0.821634, -0, 0.955679, 0.294409, 0.859738, -0.150365, 0.488099, -50.5, 19, 31.5)
+light_color = Color(1, 0.985, 0.94, 1)
+light_energy = 0.92
+light_size = 0.6
+shadow_enabled = true
+shadow_opacity = 0.7
+shadow_blur = 1.5
+spot_range = 140.0
+spot_attenuation = 0.0
+spot_angle = 58.0
+spot_angle_attenuation = 0.6
+
+[node name="NearRight" type="SpotLight3D" parent="Night"]
+transform = Transform3D(0.510735, -0.253115, 0.821634, 0, 0.955679, 0.294409, -0.859738, -0.150365, 0.488099, 50.5, 19, 31.5)
+light_color = Color(1, 0.985, 0.94, 1)
+light_energy = 0.92
+light_size = 0.6
+shadow_enabled = true
+shadow_opacity = 0.7
+shadow_blur = 1.5
+spot_range = 140.0
+spot_attenuation = 0.0
+spot_angle = 58.0
+spot_angle_attenuation = 0.6

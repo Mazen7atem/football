@@ -15,8 +15,8 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 | 7 | Goalkeeper | Finished |
 | 8 | Rig and animations | Finished |
 | 9 | Crowd | Finished |
-| 10 | Daytime lighting and sky | |
-| 11 | Night version (optional) | |
+| 10 | Daytime lighting and sky | Finished |
+| 11 | Night version (optional) | Finished, off by default |
 | 12 | Full match test and ART_REPORT.md | |
 
 ## How it works
@@ -26,7 +26,7 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
   `blender -b --factory-startup -P art_source/scripts/build_ball.py`
 - The `.glb` files hold no images. Godot takes the materials from `assets/materials/`, which use the
   images in `assets/textures/`. The link is in the `.import` file of each model.
-- `resources/art_settings.tres` has the `use_new_art` option. `ArtSwitch` nodes read it.
+- `resources/art_settings.tres` has the options `use_new_art` and `night`. `ArtSwitch`, `ArtLight` and the players read it.
 - The old shapes are still in the scenes, but hidden.
 
 ## Decisions
@@ -67,6 +67,13 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
   MultiMesh for each stand. A shader moves them, so they cost the processor nothing.
 - The fans of the team that scored jump until the next kick-off. The crowd has its own random numbers, so it
   cannot change what the computer players do.
+- The light is matched to the reference by measuring the colour of the grass. Shadows fall to the right and away
+  from the camera. The poles of the floodlights cast no shadow, because it would lie across the pitch.
+- Edges are smoothed (MSAA 4x) in the match when the new art is on, because the lines and nets are thin.
+- Night is the option night in resources/art_settings.tres. The four floodlights are real lights, so every player has
+  soft shadows from several sides.
+- With use_new_art off, pictures of the match and of the menu are the same as in the original game, pixel by
+  pixel.
 
 ## Checks for every asset
 

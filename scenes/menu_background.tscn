@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/pitch.tscn" id="pitch"]
 [ext_resource type="Script" path="res://scripts/menu_camera.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://scenes/art/art_light.tscn" id="art_light"]
+[ext_resource type="Environment" path="res://resources/day_environment.tres" id="day"]
 
 [sub_resource type="Environment" id="Environment_menu"]
 background_mode = 1
@@ -21,11 +23,17 @@ fog_depth_end = 105.0
 [node name="MenuBackground" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_menu")
+environment = ExtResource("day")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
+visible = false
 transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 20, 0)
 shadow_enabled = true
+
+[node name="ArtLight" parent="." node_paths=PackedStringArray("world_environment", "old_sun") instance=ExtResource("art_light")]
+world_environment = NodePath("../WorldEnvironment")
+old_environment = SubResource("Environment_menu")
+old_sun = NodePath("../Sun")
 
 [node name="Pitch" parent="." instance=ExtResource("pitch")]
 editor_description = "Process mode is Disabled, because this pitch is only something to look at. That also keeps its walls and goals out of the physics engine."

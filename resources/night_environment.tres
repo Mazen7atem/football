@@ -1,0 +1,18 @@
+[gd_resource type="Environment" format=3]
+
+[resource]
+background_mode = 1
+background_color = Color(0.045, 0.085, 0.2, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.74, 1, 1)
+ambient_light_energy = 0.3
+reflected_light_source = 1
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.045, 0.085, 0.2, 1)
+fog_sun_scatter = 0.0
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 1.0
+fog_depth_begin = 80.0
+fog_depth_end = 160.0

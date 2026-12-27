@@ -12,7 +12,7 @@
 [ext_resource type="Script" path="res://scripts/art/crowd.gd" id="crowd"]
 
 [node name="Surroundings" type="Node3D"]
-editor_description = "Everything around the pitch that is only something to look at. Nothing here has a collision shape."
+editor_description = "Everything around the pitch that is only something to look at. Nothing here has a collision shape. The floodlights cast no shadow, because a long stripe across the pitch would be in the way."
 
 [node name="Boards" parent="." instance=ExtResource("boards")]
 
@@ -37,14 +37,26 @@ transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, 
 [node name="FloodlightFarRight" parent="." instance=ExtResource("floodlight")]
 transform = Transform3D(0.529244, 0, -0.848470, 0, 1, 0, 0.848470, 0, 0.529244, 50.5, 0, -31.5)
 
+[node name="Floodlight" parent="FloodlightFarRight" index="0"]
+cast_shadow = 0
+
 [node name="FloodlightFarLeft" parent="." instance=ExtResource("floodlight")]
 transform = Transform3D(0.529244, 0, 0.848470, 0, 1, 0, -0.848470, 0, 0.529244, -50.5, 0, -31.5)
+
+[node name="Floodlight" parent="FloodlightFarLeft" index="0"]
+cast_shadow = 0
 
 [node name="FloodlightNearRight" parent="." instance=ExtResource("floodlight")]
 transform = Transform3D(-0.529244, 0, -0.848470, 0, 1, 0, 0.848470, 0, -0.529244, 50.5, 0, 31.5)
 
+[node name="Floodlight" parent="FloodlightNearRight" index="0"]
+cast_shadow = 0
+
 [node name="FloodlightNearLeft" parent="." instance=ExtResource("floodlight")]
 transform = Transform3D(-0.529244, 0, 0.848470, 0, 1, 0, -0.848470, 0, -0.529244, -50.5, 0, 31.5)
+
+[node name="Floodlight" parent="FloodlightNearLeft" index="0"]
+cast_shadow = 0
 
 [node name="FlagRedFar" parent="." instance=ExtResource("flag")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -42.05, 0, -25.05)
@@ -66,3 +78,7 @@ instance_shader_parameters/cloth_color = Color(0.2, 0.42, 0.95, 1)
 
 [editable path="FlagBlueFar"]
 [editable path="FlagBlueNear"]
+[editable path="FloodlightFarRight"]
+[editable path="FloodlightFarLeft"]
+[editable path="FloodlightNearRight"]
+[editable path="FloodlightNearLeft"]

@@ -12,6 +12,8 @@
 [ext_resource type="Script" path="res://scripts/art/match_art.gd" id="match_art"]
 [ext_resource type="Resource" path="res://resources/kit_red.tres" id="kit_red"]
 [ext_resource type="Resource" path="res://resources/kit_blue.tres" id="kit_blue"]
+[ext_resource type="PackedScene" path="res://scenes/art/art_light.tscn" id="art_light"]
+[ext_resource type="Environment" path="res://resources/day_environment.tres" id="day"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -23,11 +25,18 @@ ambient_light_energy = 0.5
 [node name="Main" type="Node3D" unique_id=432651173]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=916098599]
-environment = SubResource("Environment_main")
+environment = ExtResource("day")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1443480905]
+visible = false
 transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 20, 0)
 shadow_enabled = true
+
+[node name="ArtLight" parent="." node_paths=PackedStringArray("world_environment", "old_sun") instance=ExtResource("art_light")]
+smooth_edges = true
+world_environment = NodePath("../WorldEnvironment")
+old_environment = SubResource("Environment_main")
+old_sun = NodePath("../Sun")
 
 [node name="Pitch" parent="." unique_id=1368632705 instance=ExtResource("pitch")]
 
