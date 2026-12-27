@@ -93,6 +93,16 @@ func reset() -> void:
 		player.reset()
 
 
+## Replaces the values of the AI players and the goalkeeper that depend on the difficulty.
+func set_difficulty(difficulty: Difficulty) -> void:
+	reaction_time = difficulty.reaction_time
+	aim_error_degrees = difficulty.aim_error_degrees
+	dash_distance = difficulty.dash_distance
+	dash_reaction_time = difficulty.dash_reaction_time
+	dash_miss_chance = difficulty.dash_miss_chance
+	goalkeeper.speed = difficulty.keeper_speed
+
+
 ## Stops the outfield players until reset() is called. The goalkeeper only blocks the ball.
 func freeze() -> void:
 	goalkeeper.can_catch = false

@@ -4,6 +4,7 @@ extends AnimatableBody3D
 ## to a teammate. A fast ball just bounces off his body.
 
 signal ball_thrown(receiver: Player)
+signal ball_caught
 
 enum State { PATROL, CATCH, HOLD, THROW }
 
@@ -77,6 +78,7 @@ func catch_ball(caught_ball: Ball) -> void:
 	ball = caught_ball
 	ball.start_catch(self, animation_player.get_animation(&"catch").length)
 	_change_state(State.CATCH)
+	ball_caught.emit()
 
 
 ## Lets go of the ball and returns to the patrol, ready to catch again.

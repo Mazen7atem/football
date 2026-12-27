@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/pitch.tscn" id="pitch"]
+[ext_resource type="Script" path="res://scripts/menu_camera.gd" id="camera"]
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 1
+background_color = Color(0.09, 0.2, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.09, 0.2, 0.12, 1)
+fog_sun_scatter = 0.0
+fog_density = 1.0
+fog_depth_curve = 1.5
+fog_depth_begin = 40.0
+fog_depth_end = 105.0
+
+[node name="MenuBackground" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_menu")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 20, 0)
+shadow_enabled = true
+
+[node name="Pitch" parent="." instance=ExtResource("pitch")]
+editor_description = "Process mode is Disabled, because this pitch is only something to look at. That also keeps its walls and goals out of the physics engine."
+process_mode = 4
+
+[node name="MenuCamera" type="Node3D" parent="."]
+script = ExtResource("camera")
+
+[node name="Camera" type="Camera3D" parent="MenuCamera"]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 29, 43)
+current = true
+fov = 46.0
+
+[node name="Shade" type="CanvasLayer" parent="."]
+editor_description = "Darkens the pitch so that the text on top of it is easy to read."
+layer = -1
+
+[node name="Dark" type="ColorRect" parent="Shade"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.45)

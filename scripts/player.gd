@@ -3,6 +3,10 @@ extends CharacterBody3D
 ## An outfield player of either team. He runs, takes the ball, tackles, passes and shoots.
 ## His controller, a human or the AI, decides what he does.
 
+signal passed
+## The power is from 0 to 1.
+signal shot(power: float)
+
 @export_group("Movement")
 @export var run_speed: float = 7.0
 @export var dribble_speed: float = 6.0
@@ -93,6 +97,7 @@ func shoot(direction: Vector3, power: float) -> void:
 	var shot_speed: float = lerpf(min_shot_speed, max_shot_speed, power)
 	ball.kick((direction + Vector3.UP * shot_lift) * shot_speed)
 	charge = 0.0
+	shot.emit(power)
 
 
 ## Kicks the ball along the ground to where the receiver will be. A longer pass is faster.
@@ -105,6 +110,7 @@ func pass_to(receiver: Player) -> void:
 	var speed: float = pass_base_speed + pass_speed_per_metre * to_point.length()
 	ball.kick(to_point.normalized() * minf(speed, max_pass_speed))
 	ball.send_to(receiver, meeting_point)
+	passed.emit()
 
 
 func has_ball() -> bool:

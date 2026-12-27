@@ -2,11 +2,13 @@ class_name MatchManager
 extends Node
 ## Runs the match: keeps the clock, score and scorers, resets after goals, and ends the game.
 
+signal kicked_off
+signal goal_scored(team: Team)
+signal match_ended
+
 ## The match clock always runs from 00:00 to 90:00.
 const CLOCK_SECONDS: float = 90.0 * 60.0
 
-## Real length of the match in seconds.
-@export var match_length: float = 300.0
 ## Seconds that the goal message stays on the screen.
 @export var goal_pause: float = 2.0
 
@@ -18,6 +20,8 @@ const CLOCK_SECONDS: float = 90.0 * 60.0
 @export var human_controller: HumanController
 @export var ui: UI
 
+## Real length of the match in seconds.
+var match_length: float = 300.0
 var time_played: float = 0.0
 var red_score: int = 0
 var blue_score: int = 0
@@ -31,7 +35,10 @@ var is_playing: bool = true
 func _ready() -> void:
 	pitch.left_goal.ball_entered.connect(_on_left_goal_ball_entered)
 	pitch.right_goal.ball_entered.connect(_on_right_goal_ball_entered)
-	ui.play_again_pressed.connect(_on_play_again_pressed)
+	match_length = GameSettings.match_length * 60.0
+	blue_team.set_difficulty(GameSettings.difficulty)
+	SoundManager.watch_match(self)
+	kicked_off.emit()
 
 
 func _physics_process(delta: float) -> void:
@@ -50,18 +57,16 @@ func _end_match() -> void:
 	red_team.goalkeeper.reset()
 	blue_team.goalkeeper.reset()
 	get_tree().paused = true
-	ui.show_result(red_score, blue_score, red_scorers, blue_scorers)
-
-
-func _on_play_again_pressed() -> void:
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+	var difficulty_name: String = GameSettings.difficulty.display_name
+	ui.show_result(red_score, blue_score, red_scorers, blue_scorers, difficulty_name)
+	match_ended.emit()
 
 
 func _on_left_goal_ball_entered() -> void:
 	if is_playing:
 		blue_score += 1
 		_credit_goal(blue_team, blue_scorers)
+		goal_scored.emit(blue_team)
 		_celebrate_goal()
 
 
@@ -69,6 +74,7 @@ func _on_right_goal_ball_entered() -> void:
 	if is_playing:
 		red_score += 1
 		_credit_goal(red_team, red_scorers)
+		goal_scored.emit(red_team)
 		_celebrate_goal()
 
 
@@ -98,6 +104,8 @@ func _celebrate_goal() -> void:
 	ball.reset()
 	human_controller.reset()
 	# The physics engine reports a ball in the goal one frame late. Wait for the last report from
-	# before the reset, so that it does not count as a new goal.
-	await get_tree().physics_frame
+	# before the reset, so that it does not count as a new goal. This timer ends in the next physics
+	# frame, and it stops during a pause like the physics engine does.
+	await get_tree().create_timer(0.0, false, true).timeout
 	is_playing = true
+	kicked_off.emit()

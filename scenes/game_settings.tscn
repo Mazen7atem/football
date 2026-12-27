@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_settings.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/difficulty.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/difficulty_easy.tres" id="easy"]
+[ext_resource type="Resource" path="res://resources/difficulty_medium.tres" id="medium"]
+[ext_resource type="Resource" path="res://resources/difficulty_hard.tres" id="hard"]
+
+[node name="GameSettings" type="Node"]
+editor_description = "The difficulty and the match length here are the ones that are chosen when the game starts. Double-click a difficulty to change how well the blue team plays."
+script = ExtResource("1")
+difficulties = Array[ExtResource("2")]([ExtResource("easy"), ExtResource("medium"), ExtResource("hard")])
+difficulty = ExtResource("medium")

@@ -5,6 +5,10 @@ extends RigidBody3D
 ## It returns to the centre if it leaves the arena or gets stuck.
 
 signal taken(new_holder: Player)
+## A tackle has won the ball.
+signal knocked_loose
+## The ball has touched something and was not caught. The speed is how much its velocity changed.
+signal hit(body: Node, hit_speed: float)
 
 @export var pitch: Pitch
 @export var rolling_friction: float = 0.5
@@ -115,6 +119,7 @@ func knock_loose(tackler: Player, knock_velocity: Vector3) -> void:
 	kick(knock_velocity)
 	last_touch_name = tackler.display_name
 	last_touch_team = tackler.team
+	knocked_loose.emit()
 
 
 ## Call this after kick() to tell both teams who the ball is meant for.
@@ -186,9 +191,9 @@ func _has_missed_receiver() -> bool:
 ## A goalkeeper catches the ball, or knocks it away from the player who holds it.
 func _on_body_entered(body: Node) -> void:
 	var goalkeeper: Goalkeeper = body as Goalkeeper
-	if goalkeeper == null:
-		return
-	if goalkeeper.will_catch(self):
+	if goalkeeper and goalkeeper.will_catch(self):
 		goalkeeper.catch_ball(self)
-	else:
+		return
+	hit.emit(body, last_velocity.distance_to(linear_velocity))
+	if goalkeeper:
 		release()
