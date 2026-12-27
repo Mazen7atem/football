@@ -8,8 +8,8 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 | --- | --- | --- |
 | 1 | Ball | Finished |
 | 2 | Goals and nets | Finished |
-| 3 | Pitch: striped grass and lines | In progress |
-| 4 | Advertising boards and corner flags | |
+| 3 | Pitch: striped grass and lines | Finished |
+| 4 | Advertising boards and corner flags | In progress |
 | 5 | Stadium, floodlights, scoreboard | |
 | 6 | Outfield player | |
 | 7 | Goalkeeper | |
@@ -39,6 +39,9 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
   the game uses.
 - The net is 2 m deep with a nearly straight back, not sloped like in the reference, because the ball
   stops at the straight collision wall. A sloped net would let high balls fly through it.
+- The pitch texture is baked for 84 x 50 m. If the size in the Inspector is changed, the game shows the
+  old simple pitch with a warning, because its lines always fit.
+- The goal areas, spots and arcs are new. They are only drawn and have no effect on the rules.
 
 ## Checks for every asset
 
