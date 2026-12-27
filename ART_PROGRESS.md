@@ -1,0 +1,49 @@
+# Art progress
+
+Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file and `git log` first.
+
+## Status
+
+| # | Asset | Status |
+| --- | --- | --- |
+| 1 | Ball | Finished |
+| 2 | Goals and nets | Next |
+| 3 | Pitch: striped grass and lines | |
+| 4 | Advertising boards and corner flags | |
+| 5 | Stadium, floodlights, scoreboard | |
+| 6 | Outfield player | |
+| 7 | Goalkeeper | |
+| 8 | Rig and animations | |
+| 9 | Crowd | |
+| 10 | Daytime lighting and sky | |
+| 11 | Night version (optional) | |
+| 12 | Full match test and ART_REPORT.md | |
+
+## How it works
+
+- `art_source/scripts/build_<asset>.py` builds an asset in background Blender. It saves the `.blend`,
+  exports the `.glb`, writes the textures and renders `art_preview/<asset>_blender.png`:
+  `blender -b --factory-startup -P art_source/scripts/build_ball.py`
+- The `.glb` files hold no images. Godot takes the materials from `assets/materials/`, which use the
+  images in `assets/textures/`. The link is in the `.import` file of each model.
+- `resources/art_settings.tres` has the `use_new_art` option. `ArtSwitch` nodes read it.
+- The old shapes are still in the scenes, but hidden.
+
+## Decisions
+
+- Blender was not open, so the live connection failed. Everything is built in background mode.
+- The option is in one shared resource and not on a node, because the menu and the match both show
+  the pitch and the goals and must always look the same.
+- The ball keeps its exact size (radius 0.25 m) and glows a little, so it stays easy to see.
+- The kits, hair and faces are invented. They do not try to look like the real people whose names
+  the game uses.
+
+## Checks for every asset
+
+- Three full 2-minute matches with scripted input were recorded with the original game. After every
+  asset they are played again, and every position of the ball and all players must be identical.
+
+## Problems
+
+- Godot does not notice a change to an `.import` file that is saved in the same second as its own.
+  Give the file a newer time stamp if a material link is ignored.
