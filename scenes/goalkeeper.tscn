@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/goalkeeper.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player_model.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/name_label.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/art/keeper_art.tscn" id="art"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -219,9 +220,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 shape = SubResource("SphereShape3D_head")
 
 [node name="Model" parent="." instance=ExtResource("2")]
+visible = false
+
+[node name="Art" parent="." node_paths=PackedStringArray("old_visuals") instance=ExtResource("art")]
+old_visuals = [NodePath("../Model"), NodePath("../RightArm"), NodePath("../LeftArm")]
 
 [node name="RightArm" type="Node3D" parent="."]
 transform = Transform3D(-0.704983, -0.708711, 0.027, -0.650753, 0.631255, -0.421945, 0.281993, -0.315034, -0.90622, 0.42, 1.2, 0)
+visible = false
 
 [node name="Mesh" type="MeshInstance3D" parent="RightArm"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23, 0)
@@ -240,6 +246,7 @@ mesh = SubResource("SphereMesh_glove")
 
 [node name="LeftArm" type="Node3D" parent="."]
 transform = Transform3D(-0.704983, 0.708711, -0.027, 0.650753, 0.631255, -0.421945, -0.281993, -0.315034, -0.90622, -0.42, 1.2, 0)
+visible = false
 
 [node name="Mesh" type="MeshInstance3D" parent="LeftArm"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23, 0)

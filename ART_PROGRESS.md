@@ -12,7 +12,7 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 | 4 | Advertising boards and corner flags | Finished |
 | 5 | Stadium, floodlights, scoreboard | Finished |
 | 6 | Outfield player | Finished |
-| 7 | Goalkeeper | |
+| 7 | Goalkeeper | Finished |
 | 8 | Rig and animations | |
 | 9 | Crowd | |
 | 10 | Daytime lighting and sky | |
@@ -56,6 +56,7 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 - One model has all players. A shader gives each part its colour, so the whole team shares one material
   and one 1024 px texture. The heaviest outfield player has 2,772 triangles.
 - The team ring is dashed like in the reference and stays at the size of the old one.
+- The keepers use the player model with long sleeves, dark shorts and gloves: yellow for red and green for blue.
 
 ## Checks for every asset
 
