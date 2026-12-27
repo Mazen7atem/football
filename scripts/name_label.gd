@@ -5,7 +5,7 @@ extends Label3D
 
 @export_group("Controlled player")
 @export var controlled_color: Color = Color(1.0, 0.9, 0.1)
-@export var controlled_font_size: int = 42
+@export var controlled_font_size: int = 48
 ## How far the name is moved up on the screen, in pixels of the label. It must clear the marker.
 @export var controlled_offset: float = 84.0
 

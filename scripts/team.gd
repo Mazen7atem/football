@@ -46,9 +46,9 @@ const HALFWAY_MARGIN: float = 1.0
 ## An opponent this close to the line of a pass blocks it.
 @export var pass_lane_width: float = 1.5
 ## AI players leave their position by at most this much to mark an opponent.
-@export var mark_range: float = 12.0
+@export var mark_range: float = 16.0
 ## AI players keep at least this far from their teammates.
-@export var player_spacing: float = 5.0
+@export var player_spacing: float = 6.5
 
 @export_group("Scene nodes")
 @export var pitch: Pitch

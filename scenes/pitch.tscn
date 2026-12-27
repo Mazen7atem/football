@@ -133,6 +133,6 @@ shape = SubResource("Shape_barrier")
 shape = SubResource("Shape_barrier")
 
 [node name="LeftGoal" parent="." instance=ExtResource("goal")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -30, 0, 0)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -42, 0, 0)
 
 [node name="RightGoal" parent="." instance=ExtResource("goal")]

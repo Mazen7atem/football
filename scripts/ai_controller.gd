@@ -6,7 +6,7 @@ extends PlayerController
 ## Home positions and open spaces stay at least this far from the lines.
 const PITCH_MARGIN: float = 2.0
 ## How far a player looks around his home position for open space.
-const SEARCH_DISTANCE: float = 5.0
+const SEARCH_DISTANCE: float = 7.0
 ## A player steers around somebody who is this close and in the way.
 const AVOID_DISTANCE: float = 1.8
 

@@ -14,27 +14,27 @@ const GOAL_WIDTH: float = 6.0
 const GOAL_HEIGHT: float = 2.5
 const GOAL_DEPTH: float = 2.0
 ## Extra ground around the pitch, so the camera never sees its edge.
-const GROUND_MARGIN: float = 25.0
+const GROUND_MARGIN: float = 40.0
 
-@export var length: float = 60.0:
+@export var length: float = 84.0:
 	set(value):
 		length = value
 		_update_layout()
-@export var width: float = 36.0:
+@export var width: float = 50.0:
 	set(value):
 		width = value
 		_update_layout()
 
 @export_group("Markings")
-@export var penalty_area_depth: float = 9.0:
+@export var penalty_area_depth: float = 12.0:
 	set(value):
 		penalty_area_depth = value
 		_update_layout()
-@export var penalty_area_width: float = 20.0:
+@export var penalty_area_width: float = 28.0:
 	set(value):
 		penalty_area_width = value
 		_update_layout()
-@export var centre_circle_radius: float = 4.5:
+@export var centre_circle_radius: float = 6.0:
 	set(value):
 		centre_circle_radius = value
 		_update_layout()

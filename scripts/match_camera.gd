@@ -8,7 +8,7 @@ extends Camera3D
 ## The camera stops sliding left or right at this distance from the goal line.
 @export var end_margin: float = 17.0
 ## How much of the ball's movement toward or away from the camera is followed (0 to 1).
-@export var depth_follow: float = 0.3
+@export var depth_follow: float = 0.5
 
 @onready var start_position: Vector3 = global_position
 

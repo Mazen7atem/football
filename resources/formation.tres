@@ -5,8 +5,9 @@
 [resource]
 script = ExtResource("1")
 spots = Dictionary[String, Vector2]({
-"Defender": Vector2(0.35, 0),
-"LeftMidfielder": Vector2(0.62, -0.5),
-"RightMidfielder": Vector2(0.62, 0.5),
+"LeftDefender": Vector2(0.35, -0.35),
+"RightDefender": Vector2(0.35, 0.35),
+"LeftMidfielder": Vector2(0.62, -0.55),
+"RightMidfielder": Vector2(0.62, 0.55),
 "Striker": Vector2(0.83, 0)
 })
