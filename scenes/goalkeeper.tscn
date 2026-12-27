@@ -1,0 +1,271 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/goalkeeper.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player_model.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/name_label.tscn" id="3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.4
+height = 1.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_head"]
+radius = 0.27
+
+[sub_resource type="StandardMaterial3D" id="Material_skin"]
+albedo_color = Color(0.9, 0.7, 0.55, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_arm"]
+material = SubResource("Material_skin")
+radius = 0.09
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Material_glove"]
+albedo_color = Color(1, 0.85, 0.2, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_glove"]
+material = SubResource("Material_glove")
+radius = 0.13
+height = 0.26
+
+[sub_resource type="Animation" id="Animation_ready"]
+resource_name = "ready"
+length = 0.1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightArm")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.377486, 0.900341, -0.204639, -0.070805)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RightArm/Forearm")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.660365, 0, 0, 0.750945)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LeftArm")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.377486, 0.900341, -0.204639, 0.070805)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LeftArm/Forearm")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.660365, 0, 0, 0.750945)
+tracks/4/type = "position_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HoldPoint")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 1.1, -0.68)
+
+[sub_resource type="Animation" id="Animation_catch"]
+resource_name = "catch"
+length = 0.2
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightArm")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.377486, 0.900341, -0.204639, -0.070805, 0.08, 1, -0.321072, 0.688908, 0.527493, -0.379564, 0.2, 1, -0.358009, 0.733447, 0.420328, -0.396497)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RightArm/Forearm")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.660365, 0, 0, 0.750945, 0.08, 1, -0.283444, 0, 0, 0.958989, 0.2, 1, -0.456392, 0, 0, 0.889779)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LeftArm")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.377486, 0.900341, -0.204639, 0.070805, 0.08, 1, 0.321072, 0.688908, 0.527493, 0.379564, 0.2, 1, 0.358009, 0.733447, 0.420328, 0.396497)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LeftArm/Forearm")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.660365, 0, 0, 0.750945, 0.08, 1, -0.283444, 0, 0, 0.958989, 0.2, 1, -0.456392, 0, 0, 0.889779)
+tracks/4/type = "position_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HoldPoint")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 1.1, -0.68, 0.08, 1, 0, 1.1, -0.9, 0.2, 1, 0, 1.1, -0.68)
+
+[sub_resource type="Animation" id="Animation_hold"]
+resource_name = "hold"
+length = 0.1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightArm")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.358009, 0.733447, 0.420328, -0.396497)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RightArm/Forearm")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.456392, 0, 0, 0.889779)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LeftArm")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.358009, 0.733447, 0.420328, 0.396497)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LeftArm/Forearm")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.456392, 0, 0, 0.889779)
+tracks/4/type = "position_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HoldPoint")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 1.1, -0.68)
+
+[sub_resource type="Animation" id="Animation_throw"]
+resource_name = "throw"
+length = 0.4
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightArm")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.358009, 0.733447, 0.420328, -0.396497, 0.12, 1, -0.293797, 0.654689, 0.569104, -0.401479, 0.18, 1, -0.293797, 0.654689, 0.569104, -0.401479, 0.4, 1, -0.377486, 0.900341, -0.204639, -0.070805)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RightArm/Forearm")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.456392, 0, 0, 0.889779, 0.12, 1, -0.173913, 0, 0, 0.984761, 0.18, 1, -0.173913, 0, 0, 0.984761, 0.4, 1, -0.660365, 0, 0, 0.750945)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LeftArm")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.358009, 0.733447, 0.420328, 0.396497, 0.12, 1, 0.293797, 0.654689, 0.569104, 0.401479, 0.18, 1, 0.293797, 0.654689, 0.569104, 0.401479, 0.4, 1, 0.377486, 0.900341, -0.204639, 0.070805)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LeftArm/Forearm")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.456392, 0, 0, 0.889779, 0.12, 1, -0.173913, 0, 0, 0.984761, 0.18, 1, -0.173913, 0, 0, 0.984761, 0.4, 1, -0.660365, 0, 0, 0.750945)
+tracks/4/type = "position_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HoldPoint")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 1.1, -0.68, 0.12, 1, 0, 1.12, -1.02, 0.18, 1, 0, 1.12, -1.02, 0.4, 1, 0, 1.1, -0.68)
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.12),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_throw_ball"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_keeper"]
+_data = {
+&"catch": SubResource("Animation_catch"),
+&"hold": SubResource("Animation_hold"),
+&"ready": SubResource("Animation_ready"),
+&"throw": SubResource("Animation_throw")
+}
+
+[node name="Goalkeeper" type="AnimatableBody3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="Body" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Head" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("SphereShape3D_head")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="RightArm" type="Node3D" parent="."]
+transform = Transform3D(-0.704983, -0.708711, 0.027, -0.650753, 0.631255, -0.421945, 0.281993, -0.315034, -0.90622, 0.42, 1.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23, 0)
+mesh = SubResource("CapsuleMesh_arm")
+
+[node name="Forearm" type="Node3D" parent="RightArm"]
+transform = Transform3D(1, 0, 0, 0, 0.127836, 0.991795, 0, -0.991795, 0.127836, 0, -0.46, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightArm/Forearm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23, 0)
+mesh = SubResource("CapsuleMesh_arm")
+
+[node name="Glove" type="MeshInstance3D" parent="RightArm/Forearm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.46, 0)
+mesh = SubResource("SphereMesh_glove")
+
+[node name="LeftArm" type="Node3D" parent="."]
+transform = Transform3D(-0.704983, 0.708711, -0.027, 0.650753, 0.631255, -0.421945, -0.281993, -0.315034, -0.90622, -0.42, 1.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23, 0)
+mesh = SubResource("CapsuleMesh_arm")
+
+[node name="Forearm" type="Node3D" parent="LeftArm"]
+transform = Transform3D(1, 0, 0, 0, 0.127836, 0.991795, 0, -0.991795, 0.127836, 0, -0.46, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftArm/Forearm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23, 0)
+mesh = SubResource("CapsuleMesh_arm")
+
+[node name="Glove" type="MeshInstance3D" parent="LeftArm/Forearm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.46, 0)
+mesh = SubResource("SphereMesh_glove")
+
+[node name="HoldPoint" type="Marker3D" parent="."]
+editor_description = "The caught ball stays here. It must be on the pitch side of the goal line."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.68)
+
+[node name="NameLabel" parent="." instance=ExtResource("3")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+callback_mode_process = 0
+callback_mode_method = 1
+libraries/ = SubResource("AnimationLibrary_keeper")
+autoplay = &"ready"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]

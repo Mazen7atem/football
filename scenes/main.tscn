@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://d2b782iketrok"]
+
+[ext_resource type="PackedScene" path="res://scenes/ball.tscn" id="ball"]
+[ext_resource type="PackedScene" path="res://scenes/match_camera.tscn" id="camera"]
+[ext_resource type="Script" uid="uid://87j2ahek3r16" path="res://scripts/human_controller.gd" id="human"]
+[ext_resource type="PackedScene" path="res://scenes/match_manager.tscn" id="match"]
+[ext_resource type="Script" path="res://scripts/name_display.gd" id="names"]
+[ext_resource type="PackedScene" path="res://scenes/pitch.tscn" id="pitch"]
+[ext_resource type="PackedScene" path="res://scenes/team.tscn" id="team"]
+[ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="ui"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.09, 0.2, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+
+[node name="Main" type="Node3D" unique_id=432651173]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=916098599]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1443480905]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 20, 0)
+shadow_enabled = true
+
+[node name="Pitch" parent="." unique_id=1368632705 instance=ExtResource("pitch")]
+
+[node name="Ball" parent="." unique_id=1979356532 node_paths=PackedStringArray("pitch") instance=ExtResource("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+pitch = NodePath("../Pitch")
+
+[node name="MatchCamera" parent="." unique_id=176775342 node_paths=PackedStringArray("target", "pitch") instance=ExtResource("camera")]
+target = NodePath("../Ball")
+pitch = NodePath("../Pitch")
+
+[node name="RedTeam" parent="." unique_id=1639800672 node_paths=PackedStringArray("pitch", "ball", "opponents") instance=ExtResource("team")]
+team_color = Color(0.85, 0.12, 0.12, 1)
+player_names = Dictionary[String, String]({
+"Goalkeeper": "Courtois",
+"Defender": "Ramos",
+"LeftMidfielder": "Modric",
+"RightMidfielder": "Salah",
+"Striker": "Ronaldo"
+})
+press_distance = 4.0
+pitch = NodePath("../Pitch")
+ball = NodePath("../Ball")
+opponents = NodePath("../BlueTeam")
+
+[node name="BlueTeam" parent="." unique_id=262039422 node_paths=PackedStringArray("pitch", "ball", "opponents") instance=ExtResource("team")]
+team_color = Color(0.15, 0.35, 0.95, 1)
+attack_direction = -1
+player_names = Dictionary[String, String]({
+"Goalkeeper": "Donnarumma",
+"Defender": "Van Dijk",
+"LeftMidfielder": "Neymar",
+"RightMidfielder": "De Bruyne",
+"Striker": "Messi"
+})
+run_speed = 6.4
+dribble_speed = 5.2
+steal_time = 0.25
+pitch = NodePath("../Pitch")
+ball = NodePath("../Ball")
+opponents = NodePath("../RedTeam")
+
+[node name="HumanController" type="Node" parent="." unique_id=1517761686 node_paths=PackedStringArray("team", "ball")]
+script = ExtResource("human")
+team = NodePath("../RedTeam")
+ball = NodePath("../Ball")
+
+[node name="NameDisplay" type="Node" parent="." node_paths=PackedStringArray("ball", "red_team", "blue_team")]
+script = ExtResource("names")
+ball = NodePath("../Ball")
+red_team = NodePath("../RedTeam")
+blue_team = NodePath("../BlueTeam")
+
+[node name="UI" parent="." unique_id=1797153396 node_paths=PackedStringArray("human_controller") instance=ExtResource("ui")]
+human_controller = NodePath("../HumanController")
+
+[node name="MatchManager" parent="." unique_id=1609431827 node_paths=PackedStringArray("ball", "pitch", "red_team", "blue_team", "human_controller", "ui") instance=ExtResource("match")]
+ball = NodePath("../Ball")
+pitch = NodePath("../Pitch")
+red_team = NodePath("../RedTeam")
+blue_team = NodePath("../BlueTeam")
+human_controller = NodePath("../HumanController")
+ui = NodePath("../UI")
