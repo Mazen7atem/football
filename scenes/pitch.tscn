@@ -34,7 +34,7 @@ rings = 64
 editor_description = "The script places everything here. Change the length and the width in the inspector."
 script = ExtResource("1")
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="." groups=["ground"]]
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
@@ -94,7 +94,7 @@ transform = Transform3D(1, 0, 0, 0, 0.17, 0, 0, 0, 1, 0, 0, 0)
 cast_shadow = 0
 mesh = SubResource("Mesh_circle")
 
-[node name="Walls" type="StaticBody3D" parent="."]
+[node name="Walls" type="StaticBody3D" parent="." groups=["walls"]]
 collision_mask = 0
 
 [node name="SideFar" type="CollisionShape3D" parent="Walls"]

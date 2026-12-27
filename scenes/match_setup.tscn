@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/match_setup.gd" id="1"]
+
+[node name="MatchSetup" type="Control" node_paths=PackedStringArray("first_focus")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+first_focus = NodePath("Center/Panel/Column/Buttons/StartButton")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+
+[node name="Column" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="Center/Panel/Column"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Match Setup"
+horizontal_alignment = 1
+
+[node name="DifficultyLabel" type="Label" parent="Center/Panel/Column"]
+layout_mode = 2
+text = "Difficulty"
+
+[node name="DifficultyRow" type="HBoxContainer" parent="Center/Panel/Column"]
+unique_name_in_owner = true
+editor_description = "The script adds one button for each difficulty in scenes/game_settings.tscn."
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LengthLabel" type="Label" parent="Center/Panel/Column"]
+layout_mode = 2
+text = "Match length"
+
+[node name="LengthRow" type="HBoxContainer" parent="Center/Panel/Column"]
+unique_name_in_owner = true
+editor_description = "The script adds one button for each match length in scenes/game_settings.tscn."
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Space" type="Control" parent="Center/Panel/Column"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Column"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Center/Panel/Column/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back"
+
+[node name="StartButton" type="Button" parent="Center/Panel/Column/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Start Match"
+
+[connection signal="pressed" from="Center/Panel/Column/Buttons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Column/Buttons/StartButton" to="." method="_on_start_button_pressed"]

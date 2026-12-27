@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/match_camera.tscn" id="camera"]
 [ext_resource type="Script" uid="uid://87j2ahek3r16" path="res://scripts/human_controller.gd" id="human"]
 [ext_resource type="PackedScene" path="res://scenes/match_manager.tscn" id="match"]
-[ext_resource type="Script" path="res://scripts/name_display.gd" id="names"]
+[ext_resource type="Script" uid="uid://hiyuvt48gtgw" path="res://scripts/name_display.gd" id="names"]
 [ext_resource type="PackedScene" path="res://scenes/pitch.tscn" id="pitch"]
 [ext_resource type="PackedScene" path="res://scenes/team.tscn" id="team"]
 [ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="ui"]
@@ -41,8 +41,8 @@ team_color = Color(0.85, 0.12, 0.12, 1)
 player_names = Dictionary[String, String]({
 "Goalkeeper": "Courtois",
 "LeftDefender": "Marcelo",
-"RightDefender": "Ramos",
 "LeftMidfielder": "Modric",
+"RightDefender": "Ramos",
 "RightMidfielder": "Salah",
 "Striker": "Ronaldo"
 })
@@ -52,20 +52,19 @@ ball = NodePath("../Ball")
 opponents = NodePath("../BlueTeam")
 
 [node name="BlueTeam" parent="." unique_id=262039422 node_paths=PackedStringArray("pitch", "ball", "opponents") instance=ExtResource("team")]
+editor_description = "The chosen difficulty replaces some values of this team when the match starts: the reaction time, the aim error, the dash distance, the dash reaction time, the dash miss chance and the speed of the goalkeeper. Change those in resources/difficulty_easy.tres, difficulty_medium.tres and difficulty_hard.tres."
 team_color = Color(0.15, 0.35, 0.95, 1)
 attack_direction = -1
 player_names = Dictionary[String, String]({
 "Goalkeeper": "Donnarumma",
 "LeftDefender": "Van Dijk",
-"RightDefender": "Cafu",
 "LeftMidfielder": "Neymar",
+"RightDefender": "Cafu",
 "RightMidfielder": "De Bruyne",
 "Striker": "Messi"
 })
 run_speed = 6.4
 dribble_speed = 5.2
-dash_reaction_time = 0.4
-dash_miss_chance = 0.45
 pitch = NodePath("../Pitch")
 ball = NodePath("../Ball")
 opponents = NodePath("../RedTeam")
@@ -76,11 +75,11 @@ team = NodePath("../RedTeam")
 ball = NodePath("../Ball")
 camera = NodePath("../MatchCamera")
 
-[node name="AimDisplay" parent="." node_paths=PackedStringArray("human_controller", "match_manager") instance=ExtResource("aim")]
+[node name="AimDisplay" parent="." unique_id=1715783744 node_paths=PackedStringArray("human_controller", "match_manager") instance=ExtResource("aim")]
 human_controller = NodePath("../HumanController")
 match_manager = NodePath("../MatchManager")
 
-[node name="NameDisplay" type="Node" parent="." node_paths=PackedStringArray("ball", "red_team", "blue_team")]
+[node name="NameDisplay" type="Node" parent="." unique_id=2017874667 node_paths=PackedStringArray("ball", "red_team", "blue_team")]
 script = ExtResource("names")
 ball = NodePath("../Ball")
 red_team = NodePath("../RedTeam")

@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/menu_screen.gd" id="screen"]
+[ext_resource type="PackedScene" path="res://scenes/menu_background.tscn" id="background"]
+[ext_resource type="PackedScene" path="res://scenes/match_setup.tscn" id="setup"]
+[ext_resource type="PackedScene" path="res://scenes/controls_screen.tscn" id="controls"]
+[ext_resource type="PackedScene" path="res://scenes/settings_screen.tscn" id="settings"]
+
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("first_screen", "first_focus")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+first_screen = NodePath("HomeScreen")
+first_focus = NodePath("HomeScreen/Center/Column/Buttons/PlayButton")
+
+[node name="Background" parent="." instance=ExtResource("background")]
+
+[node name="HomeScreen" type="Control" parent="." node_paths=PackedStringArray("first_focus")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("screen")
+first_focus = NodePath("Center/Column/Buttons/PlayButton")
+
+[node name="Center" type="CenterContainer" parent="HomeScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="HomeScreen/Center"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="TitleLabel" type="Label" parent="HomeScreen/Center/Column"]
+unique_name_in_owner = true
+editor_description = "The script writes the name of the project here."
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Title"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="HomeScreen/Center/Column"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="PlayButton" type="Button" parent="HomeScreen/Center/Column/Buttons"]
+layout_mode = 2
+text = "Play"
+
+[node name="ControlsButton" type="Button" parent="HomeScreen/Center/Column/Buttons"]
+layout_mode = 2
+text = "Controls"
+
+[node name="SettingsButton" type="Button" parent="HomeScreen/Center/Column/Buttons"]
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="HomeScreen/Center/Column/Buttons"]
+layout_mode = 2
+text = "Quit"
+
+[node name="MatchSetup" parent="." instance=ExtResource("setup")]
+visible = false
+layout_mode = 1
+
+[node name="ControlsScreen" parent="." instance=ExtResource("controls")]
+visible = false
+layout_mode = 1
+
+[node name="SettingsScreen" parent="." instance=ExtResource("settings")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="HomeScreen/Center/Column/Buttons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="HomeScreen/Center/Column/Buttons/ControlsButton" to="." method="_on_controls_button_pressed"]
+[connection signal="pressed" from="HomeScreen/Center/Column/Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="HomeScreen/Center/Column/Buttons/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="back_pressed" from="MatchSetup" to="." method="go_back"]
+[connection signal="back_pressed" from="ControlsScreen" to="." method="go_back"]
+[connection signal="back_pressed" from="SettingsScreen" to="." method="go_back"]

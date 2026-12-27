@@ -41,6 +41,9 @@ var aim_point: Vector3 = Vector3.ZERO
 var aim_direction: Vector3 = Vector3.ZERO
 ## The input that started the current charge: "aim_shoot" (the mouse) or "shoot" (the key).
 var charge_action: StringName = &"aim_shoot"
+## True after a pause until the shoot and tackle buttons are up. Until then they do nothing, so a
+## click in the menu cannot become a shot or a tackle.
+var is_waiting_for_release: bool = false
 
 
 func _ready() -> void:
@@ -48,6 +51,13 @@ func _ready() -> void:
 	team.goalkeeper.ball_thrown.connect(_control_receiver)
 	aim_direction = Vector3.RIGHT * team.attack_direction
 	reset()
+
+
+## A pause cancels the shot that is charging.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED:
+		player.charge = 0.0
+		is_waiting_for_release = true
 
 
 ## The camera moves, so the point under the mouse changes even when the mouse does not.
@@ -65,6 +75,10 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	cycle_timer = maxf(cycle_timer - delta, 0.0)
 	receive_timer = maxf(receive_timer - delta, 0.0)
+	if is_waiting_for_release:
+		is_waiting_for_release = (
+			_is_held(&"aim_shoot") or _is_held(&"shoot") or _is_held(&"tackle")
+		)
 	if not Input.is_action_just_pressed("switch_player"):
 		return
 	if player.has_ball():
@@ -106,6 +120,8 @@ func get_look_direction(move_direction: Vector3) -> Vector3:
 
 ## Hold the mouse button or the shoot key to charge, release it to shoot.
 func use_ball(delta: float) -> void:
+	if is_waiting_for_release:
+		return
 	if player.charge == 0.0:
 		charge_action = &"aim_shoot" if _is_held(&"aim_shoot") else &"shoot"
 	if _is_held(charge_action):
@@ -118,7 +134,7 @@ func use_ball(delta: float) -> void:
 
 ## The tackle button makes the player dash where he is running.
 func play_without_ball(_delta: float) -> void:
-	if Input.is_action_just_pressed("tackle"):
+	if Input.is_action_just_pressed("tackle") and not is_waiting_for_release:
 		player.tackle.start(get_move_direction())
 
 
@@ -172,6 +188,7 @@ func _shoot_at_aim_point() -> void:
 	var rise: float = maxf(max_shot_height - ball.radius * 2.0, 0.0) * player.charge
 	var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 	ball.kick(aim_direction * speed + Vector3.UP * sqrt(2.0 * gravity * rise))
+	player.shot.emit(player.charge)
 	player.charge = 0.0
 
 

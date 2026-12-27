@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sound_manager.gd" id="1"]
+
+[node name="SoundManager" type="Node"]
+editor_description = "Process mode is Always, so the final whistle, the button and the crowd are not paused on the results screen."
+process_mode = 3
+script = ExtResource("1")
+
+[node name="CrowdPlayer" type="AudioStreamPlayer" parent="."]
+editor_description = "The only player of the crowd loop. The script sets its volume, so change the Crowd values of the SoundManager instead."
+volume_db = -80.0
+bus = &"Crowd"

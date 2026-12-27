@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Difficulty" format=3]
+
+[ext_resource type="Script" path="res://scripts/difficulty.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Hard"
+reaction_time = 0.15
+aim_error_degrees = 6.0
+dash_distance = 3.2
+dash_reaction_time = 0.3
+dash_miss_chance = 0.35
+keeper_speed = 4.6

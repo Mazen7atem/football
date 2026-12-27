@@ -2,7 +2,7 @@
 
 A 6-a-side football game made with [Godot 4](https://godotengine.org). You play for the red team
 against a blue team controlled by the computer. Each side has five outfield players and a
-goalkeeper, and a match lasts five minutes.
+goalkeeper, and a match lasts two, three or five minutes.
 
 ![A match in progress](docs/screenshot.png)
 
@@ -14,6 +14,8 @@ goalkeeper, and a match lasts five minutes.
 - Goalkeepers catch slow shots, block fast ones and throw the ball to a teammate.
 - Every player has a name. Goals show the scorer and the minute, including own goals.
 - The results screen lists the scorers of both teams.
+- Three difficulties change how well the blue team plays. Your own team stays the same.
+- The menus work with the mouse or the keyboard, and the sound and screen settings are saved.
 
 ## Controls
 
@@ -26,6 +28,9 @@ goalkeeper, and a match lasts five minutes.
 | `E` with the ball | Pass to the teammate with the ring, who is closest to the aim direction |
 | `E` without the ball | Switch to another player |
 | Right mouse button without the ball | Dash tackle where the player is running. It fails from behind, and a miss slows him down |
+| `M` | Mute or unmute all sounds |
+| `Esc` | Pause or resume the match, or go back in a menu |
+| Arrow keys and `Enter` | Choose in the menus |
 
 ## How to run
 
@@ -42,15 +47,30 @@ You can change these in the Godot Inspector without writing code:
 
 | What | Where |
 | --- | --- |
-| Player names, team colours, speed and difficulty | `RedTeam` and `BlueTeam` in `scenes/main.tscn` |
+| Title of the game | Project > Project Settings > Application > Config > Name |
+| Player names, team colours and speed | `RedTeam` and `BlueTeam` in `scenes/main.tscn` |
+| Reactions, aim, tackles and goalkeeper of the blue team | `difficulty_easy.tres`, `difficulty_medium.tres` and `difficulty_hard.tres` in `resources/` |
+| Reactions, aim and tackles of your teammates | `RedTeam` in `scenes/main.tscn` |
+| Match lengths to choose from, and what is chosen at the start | `scenes/game_settings.tscn` |
 | Positions and number of outfield players | `resources/formation.tres` |
 | Size of the pitch | `Pitch` in `scenes/main.tscn` |
-| Match length | `MatchManager` in `scenes/main.tscn` |
 | Shot speed, shot height, charge time and speed while charging | `HumanController` in `scenes/main.tscn` |
 | Speed, length, cooldown and recovery time of the dash tackle | `scenes/tackle.tscn` |
-| Reaction time and mistakes of the computer in tackles | `RedTeam` and `BlueTeam` in `scenes/main.tscn` |
 | Length and colours of the aim arrow | `AimDisplay` in `scenes/main.tscn` |
+| All sound volumes, and how the crowd reacts | `scenes/sound_manager.tscn` |
+| Fonts, colours and buttons of all menus | `resources/theme.tres` |
 | Which names are shown | `NameDisplay` in `scenes/main.tscn` |
+
+## Sound files
+
+All sounds were generated for this game, so they contain no recordings of other people. To use your own,
+replace a file and keep its name. If you change `.wav` to `.ogg`, delete the old `.wav`.
+
+The game looks for these files in `audio/`, as `.wav` or `.ogg`: `kick_soft`, `kick_hard`,
+`ball_bounce`, `post_hit`, `keeper_catch`, `tackle`, `whistle_short`, `whistle_end`, `crowd_loop`,
+`crowd_goal`, `crowd_ooh` and `ui_click`. It also runs without them, and prints one warning with
+the names of the missing files. `.ogg` is best for `crowd_loop`, because it repeats without any
+click.
 
 ## Licence
 
