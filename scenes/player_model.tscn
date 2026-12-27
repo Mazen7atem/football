@@ -21,11 +21,14 @@ outer_radius = 0.75
 [node name="PlayerModel" type="Node3D"]
 script = ExtResource("1")
 
-[node name="Body" type="MeshInstance3D" parent="."]
+[node name="Figure" type="Node3D" parent="."]
+editor_description = "The parts that lean during a tackle. The ring stays flat on the ground."
+
+[node name="Body" type="MeshInstance3D" parent="Figure"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 mesh = SubResource("CapsuleMesh_body")
 
-[node name="Head" type="MeshInstance3D" parent="."]
+[node name="Head" type="MeshInstance3D" parent="Figure"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 mesh = SubResource("SphereMesh_head")
 

@@ -9,6 +9,8 @@ const PITCH_MARGIN: float = 2.0
 const SEARCH_DISTANCE: float = 7.0
 ## A player steers around somebody who is this close and in the way.
 const AVOID_DISTANCE: float = 1.8
+## A tackle that misses goes past the opponent with this much room to spare.
+const MISS_MARGIN: float = 0.5
 
 var target_position: Vector3 = Vector3.ZERO
 ## False for the players who go for the ball. The others keep away from their teammates.
@@ -16,6 +18,10 @@ var keeps_spacing: bool = true
 var wants_to_shoot: bool = false
 ## The teammate who gets the next pass, or null.
 var pass_receiver: Player = null
+## The opponent this player may tackle, or null.
+var tackle_target: Player = null
+## How long there has been a chance to tackle.
+var reaction_timer: float = 0.0
 
 
 func get_move_direction() -> Vector3:
@@ -38,6 +44,16 @@ func use_ball(_delta: float) -> void:
 		pass_receiver = null
 
 
+## Dashes at the opponent if the chance to tackle lasts longer than the reaction time.
+func play_without_ball(delta: float) -> void:
+	if not _has_tackle_chance():
+		reaction_timer = 0.0
+		return
+	reaction_timer += delta
+	if reaction_timer >= player.team.dash_reaction_time:
+		player.tackle.start(_get_tackle_direction())
+
+
 ## Forgets the last job and stands still until the Team gives a new one.
 func reset() -> void:
 	move_to(player.global_position)
@@ -51,6 +67,7 @@ func move_to(point: Vector3) -> void:
 	keeps_spacing = true
 	wants_to_shoot = false
 	pass_receiver = null
+	tackle_target = null
 
 
 func hold_position() -> void:
@@ -87,6 +104,7 @@ func press(carrier: Player) -> void:
 	else:
 		mark(carrier)
 	keeps_spacing = false
+	tackle_target = carrier
 
 
 ## Our team has the ball: use it, receive it, or move into open space.
@@ -219,6 +237,34 @@ func _get_spacing_push() -> Vector3:
 		if teammate != player and away.length() < spacing:
 			push += away.normalized() * (1.0 - away.length() / spacing)
 	return push
+
+
+## True when a dash could win the ball now: close enough, and not from behind.
+func _has_tackle_chance() -> bool:
+	if tackle_target == null or not tackle_target.has_ball() or not player.tackle.is_ready():
+		return false
+	var distance: float = player.global_position.distance_to(tackle_target.global_position)
+	return distance < player.team.dash_distance and not player.tackle.is_behind(tackle_target)
+
+
+## Aims so that the dash meets the running opponent. A mistake is aimed just wide enough to pass
+## him, on the side he is moving away from.
+func _get_tackle_direction() -> Vector3:
+	var to_target: Vector3 = tackle_target.global_position - player.global_position
+	var angle: float = 0.0
+	if randf() < player.team.dash_miss_chance:
+		var miss_distance: float = player.tackle.reach + MISS_MARGIN
+		angle = asin(minf(miss_distance / to_target.length(), 1.0))
+		if to_target.cross(tackle_target.velocity).y > 0.0:
+			angle = -angle
+	# This is the path of the dash as the opponent sees it. Adding his own velocity gives the
+	# path over the ground.
+	var path: Vector3 = to_target.normalized().rotated(Vector3.UP, angle)
+	var target_velocity: Vector3 = tackle_target.velocity
+	var along: float = path.dot(target_velocity)
+	var spare: float = player.tackle.dash_speed ** 2 - target_velocity.length_squared()
+	var path_speed: float = sqrt(maxf(along ** 2 + spare, 0.0)) - along
+	return path * path_speed + target_velocity
 
 
 func _get_shot_direction() -> Vector3:

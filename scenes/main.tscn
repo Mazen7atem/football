@@ -64,7 +64,8 @@ player_names = Dictionary[String, String]({
 })
 run_speed = 6.4
 dribble_speed = 5.2
-steal_time = 0.25
+dash_reaction_time = 0.4
+dash_miss_chance = 0.45
 pitch = NodePath("../Pitch")
 ball = NodePath("../Ball")
 opponents = NodePath("../RedTeam")

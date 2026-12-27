@@ -18,7 +18,7 @@ const HALFWAY_MARGIN: float = 1.0
 @export var run_speed: float = 7.0
 @export var dribble_speed: float = 6.0
 ## Seconds a player must stay close to an opponent's ball to steal it.
-@export var steal_time: float = 0.1
+@export var steal_time: float = 0.4
 
 @export_group("Difficulty")
 ## Seconds between decisions of the AI players. A higher value makes them react later.
@@ -33,6 +33,12 @@ const HALFWAY_MARGIN: float = 1.0
 @export var guard_distance: float = 2.0
 ## An AI player goes for the ball when he is goal-side and this close to it.
 @export var tackle_distance: float = 3.0
+## An AI player may dash at the opponent with the ball when he is this close.
+@export var dash_distance: float = 3.0
+## Seconds an AI player needs to notice that he can dash. A higher value makes him easier to pass.
+@export var dash_reaction_time: float = 0.3
+## How often an AI player dashes in the wrong direction, from 0 (never) to 1 (always).
+@export_range(0.0, 1.0) var dash_miss_chance: float = 0.3
 ## With the ball, an AI player runs around an opponent who is this close and in the way.
 @export var dodge_distance: float = 3.0
 ## An AI player tries to win the ball only when its carrier is this close to him.

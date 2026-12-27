@@ -1,6 +1,6 @@
 class_name Player
 extends CharacterBody3D
-## An outfield player of either team. He runs, takes the ball, passes and shoots.
+## An outfield player of either team. He runs, takes the ball, tackles, passes and shoots.
 ## His controller, a human or the AI, decides what he does.
 
 @export_group("Movement")
@@ -16,7 +16,7 @@ extends CharacterBody3D
 ## How far in front of the player the ball is kept.
 @export var ball_offset: float = 0.8
 ## Seconds the player must stay close to an opponent's ball to steal it.
-@export var steal_time: float = 0.1
+@export var steal_time: float = 0.4
 ## Seconds before the player can take the ball again after losing or shooting it.
 @export var steal_cooldown: float = 0.5
 
@@ -49,10 +49,13 @@ var steal_timer: float = 0.0
 @onready var ai_controller: AIController = $AIController
 @onready var control_marker: Node3D = $ControlMarker
 @onready var name_label: NameLabel = $NameLabel
+@onready var model: PlayerModel = $Model
+@onready var tackle: Tackle = $Tackle
 
 
 func _ready() -> void:
 	name_label.text = display_name
+	tackle.player = self
 	ai_controller.player = self
 	ai_controller.reset()
 
@@ -65,10 +68,12 @@ func _physics_process(delta: float) -> void:
 	var move_direction: Vector3 = controller.get_move_direction()
 	_move(move_direction, controller.get_look_direction(move_direction), delta)
 	_try_to_take_ball(delta)
+	tackle.update(delta)
 	if has_ball():
 		controller.use_ball(delta)
 	else:
 		charge = 0.0
+		controller.play_without_ball(delta)
 
 
 ## Hands the player to a human, or back to the AI with null.
@@ -124,6 +129,7 @@ func freeze() -> void:
 	set_physics_process(false)
 	velocity = Vector3.ZERO
 	charge = 0.0
+	tackle.reset()
 
 
 func reset() -> void:
@@ -132,13 +138,19 @@ func reset() -> void:
 	velocity = Vector3.ZERO
 	charge = 0.0
 	cooldown = 0.0
+	tackle.reset()
 	ai_controller.reset()
 	reset_physics_interpolation()
 
 
 func _move(direction: Vector3, look_direction: Vector3, delta: float) -> void:
-	var speed: float = dribble_speed if has_ball() else run_speed
-	velocity = velocity.move_toward(direction * speed, acceleration * delta)
+	if tackle.is_dashing():
+		velocity = tackle.direction * tackle.dash_speed
+		look_direction = tackle.direction
+	else:
+		var speed: float = dribble_speed if has_ball() else run_speed
+		speed *= tackle.get_speed_factor()
+		velocity = velocity.move_toward(direction * speed, acceleration * delta)
 	if look_direction != Vector3.ZERO:
 		var target_angle: float = atan2(-look_direction.x, -look_direction.z)
 		rotation.y = rotate_toward(rotation.y, target_angle, turn_speed * delta)

@@ -116,6 +116,12 @@ func use_ball(delta: float) -> void:
 		player.shoot(player.get_facing(), player.charge)
 
 
+## The tackle button makes the player dash where he is running.
+func play_without_ball(_delta: float) -> void:
+	if Input.is_action_just_pressed("tackle"):
+		player.tackle.start(get_move_direction())
+
+
 func is_charging_with_mouse() -> bool:
 	return player.charge > 0.0 and charge_action == &"aim_shoot"
 

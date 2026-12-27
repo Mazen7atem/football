@@ -20,3 +20,8 @@ func get_look_direction(move_direction: Vector3) -> Vector3:
 ## Called every physics frame while the player has the ball.
 func use_ball(_delta: float) -> void:
 	pass
+
+
+## Called every physics frame while the player does not have the ball.
+func play_without_ball(_delta: float) -> void:
+	pass

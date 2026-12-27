@@ -110,6 +110,13 @@ func kick(kick_velocity: Vector3) -> void:
 	last_velocity = kick_velocity
 
 
+## A tackle takes the ball away from its holder. The tackler is now the last to touch it.
+func knock_loose(tackler: Player, knock_velocity: Vector3) -> void:
+	kick(knock_velocity)
+	last_touch_name = tackler.display_name
+	last_touch_team = tackler.team
+
+
 ## Call this after kick() to tell both teams who the ball is meant for.
 func send_to(new_receiver: Player, new_meeting_point: Vector3) -> void:
 	receiver = new_receiver
