@@ -17,7 +17,7 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 | 9 | Crowd | Finished |
 | 10 | Daytime lighting and sky | Finished |
 | 11 | Night version (optional) | Finished, off by default |
-| 12 | Full match test and ART_REPORT.md | |
+| 12 | Full match test and ART_REPORT.md | Finished |
 
 ## How it works
 
@@ -70,8 +70,8 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 - The light is matched to the reference by measuring the colour of the grass. Shadows fall to the right and away
   from the camera. The poles of the floodlights cast no shadow, because it would lie across the pitch.
 - Edges are smoothed (MSAA 4x) in the match when the new art is on, because the lines and nets are thin.
-- Night is the option night in resources/art_settings.tres. The four floodlights are real lights, so every player has
-  soft shadows from several sides.
+- Night is the option night in resources/art_settings.tres. The four floodlights are real lights. Only the two near
+  ones cast shadows, because four were too slow on the Intel graphics chip.
 - With use_new_art off, pictures of the match and of the menu are the same as in the original game, pixel by
   pixel.
 
@@ -84,4 +84,5 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 
 - Godot does not notice a change to an `.import` file that is saved in the same second as its own.
   Give the file a newer time stamp if a material link is ignored.
-- One off-screen test run hung while Godot was closing (not while playing). Check at the end that the game closes normally.
+- One off-screen test run hung while Godot was closing (not while playing). It did not happen again, and at the end the
+  game closed normally 5 times in a row.
