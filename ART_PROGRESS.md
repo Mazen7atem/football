@@ -14,7 +14,7 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 | 6 | Outfield player | Finished |
 | 7 | Goalkeeper | Finished |
 | 8 | Rig and animations | Finished |
-| 9 | Crowd | |
+| 9 | Crowd | Finished |
 | 10 | Daytime lighting and sky | |
 | 11 | Night version (optional) | |
 | 12 | Full match test and ART_REPORT.md | |
@@ -63,6 +63,10 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
   ball, and it takes two frames until it is seen. The wind-up of a throw is played in the last 0.3 seconds
   of holding the ball. Only the picture of the ball follows the hand; its physics are the same.
 - The players of a team celebrate from the goal until the next kick-off.
+- About half of the 2,016 seats are taken. One person has 107 triangles, and all of them are drawn with one
+  MultiMesh for each stand. A shader moves them, so they cost the processor nothing.
+- The fans of the team that scored jump until the next kick-off. The crowd has its own random numbers, so it
+  cannot change what the computer players do.
 
 ## Checks for every asset
 

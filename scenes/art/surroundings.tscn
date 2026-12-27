@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/art/scoreboard.tscn" id="scoreboard"]
 [ext_resource type="Script" path="res://scripts/art/stadium_seats.gd" id="seats"]
 [ext_resource type="Resource" path="res://resources/stadium_seats.tres" id="seat_map"]
+[ext_resource type="PackedScene" path="res://assets/models/spectator.glb" id="spectator"]
+[ext_resource type="Script" path="res://scripts/art/crowd.gd" id="crowd"]
 
 [node name="Surroundings" type="Node3D"]
 editor_description = "Everything around the pitch that is only something to look at. Nothing here has a collision shape."
@@ -20,6 +22,11 @@ editor_description = "Everything around the pitch that is only something to look
 script = ExtResource("seats")
 seat_map = ExtResource("seat_map")
 seat_model = ExtResource("seat")
+
+[node name="Crowd" type="Node3D" parent="." groups=["crowds"]]
+script = ExtResource("crowd")
+seat_map = ExtResource("seat_map")
+spectator_model = ExtResource("spectator")
 
 [node name="ScoreboardRight" parent="." instance=ExtResource("scoreboard")]
 transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 48.4, 0, -18.9)

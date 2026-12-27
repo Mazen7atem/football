@@ -11,6 +11,7 @@ extends Node
 @export var match_manager: MatchManager
 
 var scoreboards: Array[Scoreboard] = []
+var crowd: Crowd = null
 
 
 func _ready() -> void:
@@ -19,6 +20,7 @@ func _ready() -> void:
 		return
 	for node: Node in get_tree().get_nodes_in_group(&"scoreboards"):
 		scoreboards.append(node as Scoreboard)
+	crowd = get_tree().get_first_node_in_group(&"crowds") as Crowd
 	_dress_team(match_manager.red_team, red_kit)
 	_dress_team(match_manager.blue_team, blue_kit)
 	match_manager.goal_scored.connect(_on_goal_scored)
@@ -51,9 +53,13 @@ func _get_art(member: Node3D) -> CharacterArt:
 func _on_goal_scored(team: Team) -> void:
 	for member: Node3D in _get_members(team):
 		_get_art(member).celebrate()
+	if crowd:
+		crowd.celebrate(team == match_manager.red_team)
 
 
 func _on_kicked_off() -> void:
 	for team: Team in [match_manager.red_team, match_manager.blue_team]:
 		for member: Node3D in _get_members(team):
 			_get_art(member).stop_celebrating()
+	if crowd:
+		crowd.calm_down()
