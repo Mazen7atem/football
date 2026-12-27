@@ -10,8 +10,8 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
 | 2 | Goals and nets | Finished |
 | 3 | Pitch: striped grass and lines | Finished |
 | 4 | Advertising boards and corner flags | Finished |
-| 5 | Stadium, floodlights, scoreboard | In progress |
-| 6 | Outfield player | |
+| 5 | Stadium, floodlights, scoreboard | Finished |
+| 6 | Outfield player | In progress |
 | 7 | Goalkeeper | |
 | 8 | Rig and animations | |
 | 9 | Crowd | |
@@ -46,6 +46,9 @@ Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file
   At the ends that is right behind the goal line, closer than in the reference.
 - The camera always looks at least 27 degrees down. A scoreboard above the far stand would never be on
   the screen, so there is one low in each end stand, turned toward the camera.
+- The stadium has 42,652 triangles, with every one of the 2,016 seats counted. The crowd comes on top.
+- The seats are drawn with a MultiMesh for each stand. Blender writes their places to
+  resources/stadium_seats.tres, and the crowd uses the same file.
 
 ## Checks for every asset
 

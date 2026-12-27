@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/art/scoreboard.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/scoreboard.glb" id="2"]
+
+[sub_resource type="FontVariation" id="Font_bold"]
+variation_embolden = 0.9
+
+[node name="Scoreboard" type="Node3D" groups=["scoreboards"]]
+editor_description = "MatchArt writes the live score and the match clock here. In the menu it shows the start of a match."
+script = ExtResource("1")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="RedName" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.94, 4.48, 0.27)
+pixel_size = 0.01
+modulate = Color(1, 1, 1, 1)
+text = "RED"
+font = SubResource("Font_bold")
+font_size = 78
+outline_size = 0
+
+[node name="BlueName" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.94, 4.48, 0.27)
+pixel_size = 0.01
+modulate = Color(1, 1, 1, 1)
+text = "BLUE"
+font = SubResource("Font_bold")
+font_size = 78
+outline_size = 0
+
+[node name="ScoreLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.28, 0.21)
+pixel_size = 0.01
+modulate = Color(1, 0.93, 0.35, 1)
+text = "0 : 0"
+font = SubResource("Font_bold")
+font_size = 150
+outline_size = 0
+
+[node name="ClockLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.21)
+pixel_size = 0.01
+modulate = Color(0.55, 1, 0.86, 1)
+text = "00:00"
+font = SubResource("Font_bold")
+font_size = 84
+outline_size = 0
