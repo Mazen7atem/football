@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d2b782iketrok"]
 
+[ext_resource type="PackedScene" path="res://scenes/aim_display.tscn" id="aim"]
 [ext_resource type="PackedScene" path="res://scenes/ball.tscn" id="ball"]
 [ext_resource type="PackedScene" path="res://scenes/match_camera.tscn" id="camera"]
 [ext_resource type="Script" uid="uid://87j2ahek3r16" path="res://scripts/human_controller.gd" id="human"]
@@ -68,10 +69,15 @@ pitch = NodePath("../Pitch")
 ball = NodePath("../Ball")
 opponents = NodePath("../RedTeam")
 
-[node name="HumanController" type="Node" parent="." unique_id=1517761686 node_paths=PackedStringArray("team", "ball")]
+[node name="HumanController" type="Node" parent="." unique_id=1517761686 node_paths=PackedStringArray("team", "ball", "camera")]
 script = ExtResource("human")
 team = NodePath("../RedTeam")
 ball = NodePath("../Ball")
+camera = NodePath("../MatchCamera")
+
+[node name="AimDisplay" parent="." node_paths=PackedStringArray("human_controller", "match_manager") instance=ExtResource("aim")]
+human_controller = NodePath("../HumanController")
+match_manager = NodePath("../MatchManager")
 
 [node name="NameDisplay" type="Node" parent="." node_paths=PackedStringArray("ball", "red_team", "blue_team")]
 script = ExtResource("names")

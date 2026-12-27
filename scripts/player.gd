@@ -23,8 +23,6 @@ extends CharacterBody3D
 @export_group("Shooting")
 @export var min_shot_speed: float = 8.0
 @export var max_shot_speed: float = 22.0
-## Seconds needed to charge a full-power shot.
-@export var charge_time: float = 1.0
 ## Upward speed as a fraction of the shot speed.
 @export var shot_lift: float = 0.2
 
@@ -64,7 +62,8 @@ func _physics_process(delta: float) -> void:
 	if human_controller:
 		controller = human_controller
 	cooldown = maxf(cooldown - delta, 0.0)
-	_move(controller.get_move_direction(), delta)
+	var move_direction: Vector3 = controller.get_move_direction()
+	_move(move_direction, controller.get_look_direction(move_direction), delta)
 	_try_to_take_ball(delta)
 	if has_ball():
 		controller.use_ball(delta)
@@ -83,10 +82,6 @@ func set_human_controller(new_controller: HumanController) -> void:
 
 func is_ai() -> bool:
 	return human_controller == null
-
-
-func charge_shot(delta: float) -> void:
-	charge = minf(charge + delta / charge_time, 1.0)
 
 
 func shoot(direction: Vector3, power: float) -> void:
@@ -141,11 +136,11 @@ func reset() -> void:
 	reset_physics_interpolation()
 
 
-func _move(direction: Vector3, delta: float) -> void:
+func _move(direction: Vector3, look_direction: Vector3, delta: float) -> void:
 	var speed: float = dribble_speed if has_ball() else run_speed
 	velocity = velocity.move_toward(direction * speed, acceleration * delta)
-	if direction != Vector3.ZERO:
-		var target_angle: float = atan2(-direction.x, -direction.z)
+	if look_direction != Vector3.ZERO:
+		var target_angle: float = atan2(-look_direction.x, -look_direction.z)
 		rotation.y = rotate_toward(rotation.y, target_angle, turn_speed * delta)
 	move_and_slide()
 

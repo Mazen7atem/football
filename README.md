@@ -19,8 +19,10 @@ goalkeeper, and a match lasts five minutes.
 | Key | Action |
 | --- | --- |
 | `W` `A` `S` `D` or arrow keys | Move |
-| `Space` | Hold to charge a shot, release to shoot |
-| `E` with the ball | Pass to the teammate in front of you |
+| Mouse | Aim |
+| Left mouse button | Hold to charge a shot, release to shoot at the aim point |
+| `Space` | Hold to charge a shot, release to shoot where the player is facing |
+| `E` with the ball | Pass to the teammate with the ring, who is closest to the aim direction |
 | `E` without the ball | Switch to another player |
 
 ## How to run
@@ -42,6 +44,8 @@ You can change these in the Godot Inspector without writing code:
 | Positions and number of outfield players | `resources/formation.tres` |
 | Size of the pitch | `Pitch` in `scenes/main.tscn` |
 | Match length | `MatchManager` in `scenes/main.tscn` |
+| Shot speed, shot height, charge time and speed while charging | `HumanController` in `scenes/main.tscn` |
+| Length and colours of the aim arrow | `AimDisplay` in `scenes/main.tscn` |
 | Which names are shown | `NameDisplay` in `scenes/main.tscn` |
 
 ## Licence
