@@ -1,6 +1,6 @@
 # Art progress
 
-Branch: `art-assets`. Nothing is pushed. If you resume this work, read this file and `git log` first.
+The work was done on the branch `art-assets` and is merged into `main`. If you resume this work, read this file and `git log` first.
 
 ## Status
 

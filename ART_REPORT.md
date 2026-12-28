@@ -1,15 +1,15 @@
 # Art report
 
-All eleven tasks are finished, including the optional night version. Everything is on the branch
-`art-assets`, with one commit for each asset (day and night share one). Nothing is pushed. No gameplay script was changed.
+All eleven tasks are finished, including the optional night version. Everything was made on the branch
+`art-assets`, with one commit for each asset (day and night share one), and is now merged into `main`. No gameplay script was changed.
 
 ## How to get the old visuals back
 
 - **Switch them on:** open `resources/art_settings.tres` in the Inspector and turn off **Use New Art**. The old
   shapes, pitch, light and menu background are back. I compared pictures of the match and of the menu with the
   original game, and not one pixel was different.
-- **Remove the new art completely:** `git switch main`. That branch has only one new commit, which adds the reference
-  images.
+- **See the project without the new art:** `git switch --detach 173d88a`. That is the last commit before it. `git switch main`
+  brings you back.
 
 For a match in the evening, turn on **Night** in the same file.
 
