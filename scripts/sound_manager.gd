@@ -93,6 +93,8 @@ var clock: float = 0.0
 ## The match that is being played now, or null in the main menu.
 var current_match: MatchManager = null
 var is_match_over: bool = false
+## True from the moment the window is closed. Nothing may start a sound any more.
+var is_closing: bool = false
 ## True from a shot until somebody gets the ball or it hits a wall. The crowd only reacts to a
 ## near miss of a shot.
 var is_shot: bool = false
@@ -122,6 +124,7 @@ func _ready() -> void:
 ## playing when the game ends.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		is_closing = true
 		get_tree().paused = true
 		set_physics_process(false)
 		for speaker: Node in get_children():
@@ -151,6 +154,8 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Called by every new match. The connections to the old match disappear together with it, and
 ## the crowd loop simply goes on.
 func watch_match(new_match: MatchManager) -> void:
+	if is_closing:  # The window was closed while this match was loading.
+		return
 	current_match = new_match
 	is_match_over = false
 	_forget_shot()
@@ -235,10 +240,10 @@ func _play_at_ball(sound_name: StringName, volume: float) -> void:
 	speaker.play()
 
 
-## Returns false if the file is missing or the same sound has only just started.
+## Returns false if the file is missing, the same sound has only just started or the game is closing.
 func _start_sound(sound_name: StringName) -> bool:
 	var last_time: float = last_played.get(sound_name, -INF)
-	if sound_name not in sounds or clock - last_time < min_repeat_time:
+	if is_closing or sound_name not in sounds or clock - last_time < min_repeat_time:
 		return false
 	last_played[sound_name] = clock
 	return true
