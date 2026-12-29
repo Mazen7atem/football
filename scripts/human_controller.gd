@@ -16,15 +16,14 @@ extends PlayerController
 @export var min_aim_distance: float = 1.0
 
 @export_group("Shooting")
-## Seconds needed to charge a full-power shot, with the mouse or with the shoot key.
+## Seconds needed to charge a full-power shot.
 @export var charge_time: float = 1.0
-## Speed of the player while he charges with the mouse. 1 is his normal speed with the ball.
+## Speed of the player while he charges a shot. 1 is his normal speed with the ball.
 @export_range(0.0, 1.0) var charging_move_speed: float = 0.6
-## Speed of the shortest and the longest mouse shot. The shoot key and the AI use the values
-## in the Player scene.
+## Speed of the weakest and the strongest shot. The AI uses the values in the Player scene.
 @export var min_shot_speed: float = 8.0
 @export var max_shot_speed: float = 22.0
-## How high the top of the ball gets in a full-power mouse shot. The crossbar is at 2.5 metres,
+## How high the top of the ball gets in a full-power shot. The crossbar is at 2.5 metres,
 ## so a lower value goes under it from any distance.
 @export var max_shot_height: float = 2.0
 
@@ -39,8 +38,6 @@ var old_direction: Vector3 = Vector3.ZERO
 var aim_point: Vector3 = Vector3.ZERO
 ## The flat direction from the ball to the aim point. Without the ball it starts at the player.
 var aim_direction: Vector3 = Vector3.ZERO
-## The input that started the current charge: "aim_shoot" (the mouse) or "shoot" (the key).
-var charge_action: StringName = &"aim_shoot"
 ## True after a pause until the shoot and tackle buttons are up. Until then they do nothing, so a
 ## click in the menu cannot become a shot or a tackle.
 var is_waiting_for_release: bool = false
@@ -110,26 +107,22 @@ func get_move_direction() -> Vector3:
 		var to_ball: Vector3 = ball.meeting_point - player.global_position
 		return Vector3(to_ball.x, 0.0, to_ball.z).limit_length(1.0)
 	receive_timer = 0.0
-	return direction * charging_move_speed if is_charging_with_mouse() else direction
+	return direction * charging_move_speed if is_charging() else direction
 
 
-## While he charges with the mouse, the player turns to the aim direction wherever he runs.
+## While he charges a shot, the player turns to the aim direction wherever he runs.
 func get_look_direction(move_direction: Vector3) -> Vector3:
-	return aim_direction if is_charging_with_mouse() else move_direction
+	return aim_direction if is_charging() else move_direction
 
 
-## Hold the mouse button or the shoot key to charge, release it to shoot.
+## Hold the mouse button or the shoot key to charge, release it to shoot at the aim point.
 func use_ball(delta: float) -> void:
 	if is_waiting_for_release:
 		return
-	if player.charge == 0.0:
-		charge_action = &"aim_shoot" if _is_held(&"aim_shoot") else &"shoot"
-	if _is_held(charge_action):
+	if _is_held(&"aim_shoot") or _is_held(&"shoot"):
 		player.charge = minf(player.charge + delta / charge_time, 1.0)
-	elif is_charging_with_mouse():
+	elif is_charging():
 		_shoot_at_aim_point()
-	elif player.charge > 0.0:
-		player.shoot(player.get_facing(), player.charge)
 
 
 ## The tackle button makes the player dash where he is running.
@@ -138,8 +131,8 @@ func play_without_ball(_delta: float) -> void:
 		player.tackle.start(get_move_direction())
 
 
-func is_charging_with_mouse() -> bool:
-	return player.charge > 0.0 and charge_action == &"aim_shoot"
+func is_charging() -> bool:
+	return player.charge > 0.0
 
 
 ## Returns the teammate closest to the aim direction. He gets the ball if the player passes now.

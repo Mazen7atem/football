@@ -40,7 +40,7 @@ func _process(_delta: float) -> void:
 		_place(arrow, _get_drawn_position(human_controller.ball))
 		var direction: Vector3 = human_controller.aim_direction
 		arrow.rotation.y = atan2(-direction.x, -direction.z)
-		_draw_charge(player.charge if human_controller.is_charging_with_mouse() else 0.0)
+		_draw_charge(player.charge)
 
 
 ## Moves a node over the grass without changing its height.
