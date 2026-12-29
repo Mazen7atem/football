@@ -11,3 +11,9 @@ editor_description = "The difficulty and the match length here are the ones that
 script = ExtResource("1")
 difficulties = Array[ExtResource("2")]([ExtResource("easy"), ExtResource("medium"), ExtResource("hard")])
 difficulty = ExtResource("medium")
+
+[node name="SaveTimer" type="Timer" parent="."]
+editor_description = "Process mode is Always, because the settings can also be changed in the pause menu."
+process_mode = 3
+wait_time = 0.5
+one_shot = true

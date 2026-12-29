@@ -42,10 +42,21 @@ var is_fullscreen: bool = false:
 		_update_window()
 		changed.emit()
 
+## Every change starts this timer again. So the file is saved once, a moment after the last change, and
+## not for every step of a slider.
+@onready var save_timer: Timer = $SaveTimer
+
 
 func _ready() -> void:
 	_load()
-	changed.connect(_save)
+	save_timer.timeout.connect(_save)
+	changed.connect(save_timer.start)
+
+
+## The game closes before the timer ends: save the last change now.
+func _exit_tree() -> void:
+	if not save_timer.is_stopped():
+		_save()
 
 
 func _load() -> void:
