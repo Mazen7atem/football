@@ -54,12 +54,22 @@ func get_match_seconds() -> float:
 
 
 func _end_match() -> void:
+	_count_last_goal()
 	red_team.goalkeeper.reset()
 	blue_team.goalkeeper.reset()
 	get_tree().paused = true
 	var difficulty_name: String = GameSettings.difficulty.display_name
 	ui.show_result(red_score, blue_score, red_scorers, blue_scorers, difficulty_name)
 	match_ended.emit()
+
+
+## The goals report the ball one frame late. After the last frame of the match nothing is reported any
+## more, so look for the ball there now.
+func _count_last_goal() -> void:
+	if pitch.left_goal.is_ball_inside(ball):
+		_on_left_goal_ball_entered()
+	elif pitch.right_goal.is_ball_inside(ball):
+		_on_right_goal_ball_entered()
 
 
 func _on_left_goal_ball_entered() -> void:
