@@ -25,9 +25,15 @@ func _ready() -> void:
 	_dress_team(match_manager.blue_team, blue_kit)
 	match_manager.goal_scored.connect(_on_goal_scored)
 	match_manager.kicked_off.connect(_on_kicked_off)
+	# The match stops here, and _process() with it. Without this the clock would stay at 89:59.
+	match_manager.match_ended.connect(_update_scoreboards)
 
 
 func _process(_delta: float) -> void:
+	_update_scoreboards()
+
+
+func _update_scoreboards() -> void:
 	for scoreboard: Scoreboard in scoreboards:
 		scoreboard.show_score(match_manager.red_score, match_manager.blue_score)
 		scoreboard.show_clock(match_manager.ui.clock_label.text)
