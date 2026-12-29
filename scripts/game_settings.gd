@@ -52,11 +52,17 @@ func _load() -> void:
 	var file: ConfigFile = ConfigFile.new()
 	if file.load(FILE_PATH) != OK:
 		return  # There is no file before the first change.
-	master_volume = file.get_value("sound", "master_volume", master_volume)
-	sfx_volume = file.get_value("sound", "sfx_volume", sfx_volume)
-	crowd_volume = file.get_value("sound", "crowd_volume", crowd_volume)
-	is_muted = file.get_value("sound", "muted", is_muted)
-	is_fullscreen = file.get_value("screen", "fullscreen", is_fullscreen)
+	master_volume = _read(file, "sound", "master_volume", master_volume)
+	sfx_volume = _read(file, "sound", "sfx_volume", sfx_volume)
+	crowd_volume = _read(file, "sound", "crowd_volume", crowd_volume)
+	is_muted = _read(file, "sound", "muted", is_muted)
+	is_fullscreen = _read(file, "screen", "fullscreen", is_fullscreen)
+
+
+## Returns the saved value. If it is missing or damaged, the normal value stays.
+func _read(file: ConfigFile, section: String, key: String, normal_value: Variant) -> Variant:
+	var value: Variant = file.get_value(section, key, normal_value)
+	return value if typeof(value) == typeof(normal_value) else normal_value
 
 
 func _save() -> void:
